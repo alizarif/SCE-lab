@@ -16563,3 +16563,423 @@ date,arm,item,label,n,mean,sd,median,min,max,p25,p75
 2026-11-28,D_web_memory,Q9new2_bin8,,40,0.4,0.4961,0.0,0.0,1.0,0.0,1.0
 2026-11-28,D_web_memory,Q9new2_bin9,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 2026-11-28,D_web_memory,Q9new2_binmean,Inflation probabilities by range (4–5 years ahead): mean using bin midpoints,40,3.3958,0.2716,3.36,2.81,3.97,3.26,3.6
+2026-11-29,A_noweb_nomemory,C1_bin1,,40,2.3,0.6485,2.0,1.0,5.0,2.0,3.0
+2026-11-29,A_noweb_nomemory,C1_bin10,,40,0.6,0.4961,1.0,0.0,1.0,0.0,1.0
+2026-11-29,A_noweb_nomemory,C1_bin2,,40,5.55,0.9594,5.0,4.0,8.0,5.0,6.25
+2026-11-29,A_noweb_nomemory,C1_bin3,,40,19.675,2.3467,20.0,15.0,25.0,18.0,20.0
+2026-11-29,A_noweb_nomemory,C1_bin4,,40,29.75,4.2832,30.0,22.0,35.0,25.0,35.0
+2026-11-29,A_noweb_nomemory,C1_bin5,,40,22.475,2.801,21.0,20.0,30.0,20.0,25.0
+2026-11-29,A_noweb_nomemory,C1_bin6,,40,10.125,2.4199,10.0,4.0,15.0,8.0,12.0
+2026-11-29,A_noweb_nomemory,C1_bin7,,40,5.475,1.4674,5.0,3.0,8.0,4.0,7.0
+2026-11-29,A_noweb_nomemory,C1_bin8,,40,2.925,1.0952,3.0,1.0,5.0,2.0,4.0
+2026-11-29,A_noweb_nomemory,C1_bin9,,40,1.125,0.3349,1.0,1.0,2.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,C1_binmean,Home-price-change probabilities by range (12 months): mean using bin midpoints,40,2.5372,0.4649,2.505,1.68,3.65,2.21,2.76
+2026-11-29,A_noweb_nomemory,C2,National home prices: increase or decrease? (2–3 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,C2part2,"Expected national home price change, 2–3 years ahead (%)",40,2.975,0.3193,3.0,2.0,3.5,3.0,3.0
+2026-11-29,A_noweb_nomemory,C3,U.S. government debt: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,C3part2,Expected change in U.S. government debt (%),40,4.975,0.1581,5.0,4.0,5.0,5.0,5.0
+2026-11-29,A_noweb_nomemory,C4_1,,40,2.375,0.4903,2.0,2.0,3.0,2.0,3.0
+2026-11-29,A_noweb_nomemory,C4_2,,40,3.2,0.4051,3.0,3.0,4.0,3.0,3.0
+2026-11-29,A_noweb_nomemory,C4_3,,40,4.2,0.4051,4.0,4.0,5.0,4.0,4.0
+2026-11-29,A_noweb_nomemory,C4_4,,40,3.95,0.2207,4.0,3.0,4.0,4.0,4.0
+2026-11-29,A_noweb_nomemory,C4_5,,40,3.1,0.3038,3.0,3.0,4.0,3.0,3.0
+2026-11-29,A_noweb_nomemory,C4_6,,40,4.025,1.0497,5.0,2.0,5.0,3.0,5.0
+2026-11-29,A_noweb_nomemory,ES2,Paid employees in own business,3,4.6667,4.1633,6.0,0.0,8.0,3.0,7.0
+2026-11-29,A_noweb_nomemory,ES3new,Chance own business has more workers (12 months),3,30.0,10.0,30.0,20.0,40.0,25.0,35.0
+2026-11-29,A_noweb_nomemory,ES4,"Self-employed hours per week, last 4 weeks",4,32.5,11.9024,32.5,20.0,45.0,23.75,41.25
+2026-11-29,A_noweb_nomemory,ES5,"Self-employed hours per week, next 4 weeks",4,32.5,11.9024,32.5,20.0,45.0,23.75,41.25
+2026-11-29,A_noweb_nomemory,Q1,Household finances vs 12 months ago,40,2.875,0.4043,3.0,2.0,4.0,3.0,3.0
+2026-11-29,A_noweb_nomemory,Q11,Number of jobs,26,1.3462,0.7971,1.0,1.0,4.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q12new,Works for someone else or self-employed,26,1.1538,0.3679,1.0,1.0,2.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q13new,Chance of losing main job (12 months),22,10.0,2.6726,10.0,5.0,15.0,10.0,10.0
+2026-11-29,A_noweb_nomemory,Q14new,Chance of leaving main job voluntarily (12 months),22,12.5,4.0089,10.0,5.0,20.0,10.0,15.0
+2026-11-29,A_noweb_nomemory,Q15,Currently looking for a job?,1,1.0,,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q16,Months unemployed,1,1.0,,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q17new,Chance of finding an acceptable job (12 months),1,65.0,,65.0,65.0,65.0,65.0,65.0
+2026-11-29,A_noweb_nomemory,Q18new,Chance of finding an acceptable job (3 months),1,25.0,,25.0,25.0,25.0,25.0,25.0
+2026-11-29,A_noweb_nomemory,Q1a,Inflation or deflation? (12 months starting 4 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q1apart2,Expected inflation rate (4–5 years ahead),40,2.875,0.2715,3.0,2.5,3.5,2.5,3.0
+2026-11-29,A_noweb_nomemory,Q2,Household finances 12 months from now,40,3.5,0.5547,4.0,2.0,4.0,3.0,4.0
+2026-11-29,A_noweb_nomemory,Q20new,Chance of starting to look for work (12 months),8,5.125,4.2573,5.0,2.0,15.0,2.0,5.0
+2026-11-29,A_noweb_nomemory,Q21new,Chance of starting to look for work (3 months),8,2.0,1.3093,2.0,1.0,5.0,1.0,2.0
+2026-11-29,A_noweb_nomemory,Q22new,Chance of finding a job within 3 months if job lost now,22,67.2727,12.6045,70.0,40.0,80.0,62.5,75.0
+2026-11-29,A_noweb_nomemory,Q23v2,Earnings change in same job: increase or decrease? (12 months),26,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q23v2part2,Expected earnings change in same job (%),26,2.9038,0.347,3.0,2.0,3.5,3.0,3.0
+2026-11-29,A_noweb_nomemory,Q24_bin1,,26,2.5,0.9899,2.0,2.0,5.0,2.0,2.75
+2026-11-29,A_noweb_nomemory,Q24_bin10,,26,0.1154,0.3258,0.0,0.0,1.0,0.0,0.0
+2026-11-29,A_noweb_nomemory,Q24_bin2,,26,5.1923,1.5237,5.0,3.0,10.0,5.0,5.0
+2026-11-29,A_noweb_nomemory,Q24_bin3,,26,17.5385,3.5691,19.0,10.0,25.0,15.0,20.0
+2026-11-29,A_noweb_nomemory,Q24_bin4,,26,32.3462,4.9875,35.0,20.0,40.0,30.0,35.0
+2026-11-29,A_noweb_nomemory,Q24_bin5,,26,28.7692,5.7083,29.0,20.0,45.0,25.0,30.0
+2026-11-29,A_noweb_nomemory,Q24_bin6,,26,8.0769,2.279,8.0,5.0,15.0,7.0,8.0
+2026-11-29,A_noweb_nomemory,Q24_bin7,,26,3.1154,1.0325,3.0,2.0,6.0,3.0,3.0
+2026-11-29,A_noweb_nomemory,Q24_bin8,,26,1.3846,0.6972,1.0,1.0,3.0,1.0,1.75
+2026-11-29,A_noweb_nomemory,Q24_bin9,,26,0.9615,0.1961,1.0,0.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q24_binmean,Earnings-growth probabilities by range (12 months): mean using bin midpoints,26,2.81,0.502,2.905,1.46,3.72,2.7,3.01
+2026-11-29,A_noweb_nomemory,Q25v2,Household income: increase or decrease? (12 months),40,1.05,0.3162,1.0,1.0,3.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q25v2part2,Expected household income change (%),40,2.5125,1.1407,3.0,-2.0,5.0,2.0,3.0
+2026-11-29,A_noweb_nomemory,Q26v2,Household spending: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q26v2part2,Expected household spending change (%),40,3.375,0.4903,3.0,3.0,4.5,3.0,4.0
+2026-11-29,A_noweb_nomemory,Q27v2,Taxes at same income: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q27v2part2,Expected change in taxes (%),40,1.9625,0.2372,2.0,1.0,2.5,2.0,2.0
+2026-11-29,A_noweb_nomemory,Q28,Credit access vs 12 months ago,40,2.025,0.1581,2.0,2.0,3.0,2.0,2.0
+2026-11-29,A_noweb_nomemory,Q29,Credit access 12 months from now,40,2.9,0.3038,3.0,2.0,3.0,3.0,3.0
+2026-11-29,A_noweb_nomemory,Q3,Chance of moving home (12 months),40,6.0,4.5291,5.0,2.0,20.0,4.25,5.0
+2026-11-29,A_noweb_nomemory,Q30new,Chance of missing a minimum debt payment (3 months),40,7.225,5.4655,5.0,2.0,25.0,5.0,10.0
+2026-11-29,A_noweb_nomemory,Q31v2,National home prices: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q31v2part2,Expected national home price change (%),40,2.675,0.4877,3.0,2.0,3.5,2.0,3.0
+2026-11-29,A_noweb_nomemory,Q4new,Chance U.S. unemployment is higher (12 months),40,51.0,4.9614,50.0,40.0,60.0,50.0,55.0
+2026-11-29,A_noweb_nomemory,Q5new,Chance savings interest rates are higher (12 months),40,50.375,3.2792,50.0,40.0,55.0,50.0,50.0
+2026-11-29,A_noweb_nomemory,Q6new,Chance U.S. stock prices are higher (12 months),40,58.0,5.0383,60.0,45.0,65.0,55.0,60.0
+2026-11-29,A_noweb_nomemory,Q8v2,Inflation or deflation? (next 12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q8v2part2,Expected inflation rate (next 12 months),40,3.0875,0.1924,3.0,3.0,3.5,3.0,3.0
+2026-11-29,A_noweb_nomemory,Q9_bin1,,40,1.275,0.7157,1.0,1.0,5.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q9_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,A_noweb_nomemory,Q9_bin2,,40,2.775,1.1433,2.0,1.0,5.0,2.0,3.0
+2026-11-29,A_noweb_nomemory,Q9_bin3,,40,16.375,4.0742,15.0,10.0,28.0,15.0,18.0
+2026-11-29,A_noweb_nomemory,Q9_bin4,,40,48.475,4.6849,48.0,40.0,55.0,45.0,51.25
+2026-11-29,A_noweb_nomemory,Q9_bin5,,40,24.8,3.7567,25.0,15.0,30.0,22.75,27.5
+2026-11-29,A_noweb_nomemory,Q9_bin6,,40,4.75,1.6756,4.5,1.0,8.0,4.0,5.0
+2026-11-29,A_noweb_nomemory,Q9_bin7,,40,1.15,0.483,1.0,0.0,3.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q9_bin8,,40,0.4,0.4961,0.0,0.0,1.0,0.0,1.0
+2026-11-29,A_noweb_nomemory,Q9_bin9,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,A_noweb_nomemory,Q9_binmean,Inflation probabilities by range (next 12 months): mean using bin midpoints,40,3.0348,0.3261,2.95,2.54,4.03,2.85,3.1725
+2026-11-29,A_noweb_nomemory,Q9bv2,Inflation or deflation? (12 months starting 2 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,A_noweb_nomemory,Q9bv2part2,Expected inflation rate (2–3 years ahead),40,2.875,0.2715,3.0,2.5,3.5,2.5,3.0
+2026-11-29,A_noweb_nomemory,Q9c_bin1,,40,1.525,0.7506,1.0,1.0,5.0,1.0,2.0
+2026-11-29,A_noweb_nomemory,Q9c_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,A_noweb_nomemory,Q9c_bin2,,40,3.425,1.2171,3.0,2.0,7.0,3.0,4.25
+2026-11-29,A_noweb_nomemory,Q9c_bin3,,40,18.15,3.4085,18.0,15.0,25.0,15.0,20.0
+2026-11-29,A_noweb_nomemory,Q9c_bin4,,40,43.25,4.3486,42.5,35.0,55.0,40.0,45.0
+2026-11-29,A_noweb_nomemory,Q9c_bin5,,40,24.8,4.1522,25.0,15.0,32.0,22.0,28.0
+2026-11-29,A_noweb_nomemory,Q9c_bin6,,40,6.3,2.0153,6.5,1.0,10.0,5.0,8.0
+2026-11-29,A_noweb_nomemory,Q9c_bin7,,40,1.75,0.7425,2.0,0.0,3.0,1.0,2.0
+2026-11-29,A_noweb_nomemory,Q9c_bin8,,40,0.7,0.4641,1.0,0.0,1.0,0.0,1.0
+2026-11-29,A_noweb_nomemory,Q9c_bin9,,40,0.1,0.3038,0.0,0.0,1.0,0.0,0.0
+2026-11-29,A_noweb_nomemory,Q9c_binmean,Inflation probabilities by range (2–3 years ahead): mean using bin midpoints,40,3.023,0.3758,2.93,2.3,4.03,2.8025,3.1875
+2026-11-29,A_noweb_nomemory,Q9new2_bin1,,40,1.725,0.9334,1.0,1.0,5.0,1.0,2.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin2,,40,3.8,1.6977,3.0,2.0,8.0,3.0,5.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin3,,40,18.5,3.559,18.0,15.0,26.0,15.0,20.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin4,,40,42.3,4.8527,40.0,35.0,55.0,40.0,45.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin5,,40,24.4,4.3548,24.0,15.0,32.0,22.0,28.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin6,,40,6.475,2.1719,7.0,1.0,10.0,5.0,8.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin7,,40,1.85,0.8022,2.0,0.0,4.0,1.0,2.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin8,,40,0.775,0.4797,1.0,0.0,2.0,0.75,1.0
+2026-11-29,A_noweb_nomemory,Q9new2_bin9,,40,0.175,0.3848,0.0,0.0,1.0,0.0,0.0
+2026-11-29,A_noweb_nomemory,Q9new2_binmean,Inflation probabilities by range (4–5 years ahead): mean using bin midpoints,40,3.0602,0.4184,2.99,2.3,4.03,2.7375,3.3125
+2026-11-29,B_web_nomemory,C1_bin1,,40,1.65,0.5335,2.0,1.0,3.0,1.0,2.0
+2026-11-29,B_web_nomemory,C1_bin10,,40,1.025,0.6197,1.0,0.0,3.0,1.0,1.0
+2026-11-29,B_web_nomemory,C1_bin2,,40,3.95,1.1536,4.0,2.0,7.0,3.0,5.0
+2026-11-29,B_web_nomemory,C1_bin3,,40,12.45,3.5515,12.0,5.0,20.0,10.0,15.0
+2026-11-29,B_web_nomemory,C1_bin4,,40,18.35,4.8014,18.0,10.0,30.0,15.0,20.0
+2026-11-29,B_web_nomemory,C1_bin5,,40,23.1,4.3607,21.5,16.0,37.0,20.0,25.0
+2026-11-29,B_web_nomemory,C1_bin6,,40,19.275,5.4818,20.0,10.0,35.0,15.0,25.0
+2026-11-29,B_web_nomemory,C1_bin7,,40,12.075,4.293,12.0,5.0,20.0,8.0,15.0
+2026-11-29,B_web_nomemory,C1_bin8,,40,5.95,2.6694,6.0,2.0,15.0,4.0,7.0
+2026-11-29,B_web_nomemory,C1_bin9,,40,2.175,1.1959,2.0,1.0,5.0,1.0,3.0
+2026-11-29,B_web_nomemory,C1_binmean,Home-price-change probabilities by range (12 months): mean using bin midpoints,40,0.8815,0.9893,0.725,-1.02,2.65,0.11,1.7825
+2026-11-29,B_web_nomemory,C2,National home prices: increase or decrease? (2–3 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,C2part2,"Expected national home price change, 2–3 years ahead (%)",40,2.85,0.4414,3.0,2.0,3.5,3.0,3.0
+2026-11-29,B_web_nomemory,C3,U.S. government debt: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,C3part2,Expected change in U.S. government debt (%),40,4.975,0.1581,5.0,4.0,5.0,5.0,5.0
+2026-11-29,B_web_nomemory,C4_1,,40,2.15,0.9487,2.0,-2.0,4.0,2.0,3.0
+2026-11-29,B_web_nomemory,C4_2,,40,4.075,0.2667,4.0,4.0,5.0,4.0,4.0
+2026-11-29,B_web_nomemory,C4_3,,40,5.1,0.3038,5.0,5.0,6.0,5.0,5.0
+2026-11-29,B_web_nomemory,C4_4,,40,4.05,0.2207,4.0,4.0,5.0,4.0,4.0
+2026-11-29,B_web_nomemory,C4_5,,40,3.175,0.3848,3.0,3.0,4.0,3.0,3.0
+2026-11-29,B_web_nomemory,C4_6,,40,4.75,0.6699,5.0,3.0,5.0,5.0,5.0
+2026-11-29,B_web_nomemory,ES2,Paid employees in own business,3,4.6667,4.1633,6.0,0.0,8.0,3.0,7.0
+2026-11-29,B_web_nomemory,ES3new,Chance own business has more workers (12 months),3,35.0,13.2288,40.0,20.0,45.0,30.0,42.5
+2026-11-29,B_web_nomemory,ES4,"Self-employed hours per week, last 4 weeks",4,31.25,13.1498,30.0,20.0,45.0,20.0,41.25
+2026-11-29,B_web_nomemory,ES5,"Self-employed hours per week, next 4 weeks",4,31.25,13.1498,30.0,20.0,45.0,20.0,41.25
+2026-11-29,B_web_nomemory,Q1,Household finances vs 12 months ago,40,2.475,0.5057,2.0,2.0,3.0,2.0,3.0
+2026-11-29,B_web_nomemory,Q11,Number of jobs,26,1.3462,0.7971,1.0,1.0,4.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q12new,Works for someone else or self-employed,26,1.1538,0.3679,1.0,1.0,2.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q13new,Chance of losing main job (12 months),22,13.1818,3.6337,12.5,10.0,20.0,10.0,15.0
+2026-11-29,B_web_nomemory,Q14new,Chance of leaving main job voluntarily (12 months),22,14.0909,3.6633,15.0,10.0,20.0,10.0,15.0
+2026-11-29,B_web_nomemory,Q15,Currently looking for a job?,1,1.0,,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q16,Months unemployed,1,1.0,,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q17new,Chance of finding an acceptable job (12 months),1,70.0,,70.0,70.0,70.0,70.0,70.0
+2026-11-29,B_web_nomemory,Q18new,Chance of finding an acceptable job (3 months),1,35.0,,35.0,35.0,35.0,35.0,35.0
+2026-11-29,B_web_nomemory,Q1a,Inflation or deflation? (12 months starting 4 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q1apart2,Expected inflation rate (4–5 years ahead),40,3.075,0.2133,3.0,2.5,3.5,3.0,3.0
+2026-11-29,B_web_nomemory,Q2,Household finances 12 months from now,40,3.25,0.543,3.0,2.0,4.0,3.0,4.0
+2026-11-29,B_web_nomemory,Q20new,Chance of starting to look for work (12 months),8,5.75,5.9462,5.0,2.0,20.0,2.0,5.0
+2026-11-29,B_web_nomemory,Q21new,Chance of starting to look for work (3 months),8,2.0,1.3093,2.0,1.0,5.0,1.0,2.0
+2026-11-29,B_web_nomemory,Q22new,Chance of finding a job within 3 months if job lost now,22,66.5909,11.5868,70.0,30.0,80.0,62.5,75.0
+2026-11-29,B_web_nomemory,Q23v2,Earnings change in same job: increase or decrease? (12 months),26,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q23v2part2,Expected earnings change in same job (%),26,2.9615,0.3721,3.0,2.0,4.0,3.0,3.0
+2026-11-29,B_web_nomemory,Q24_bin1,,26,2.5,1.1402,2.0,1.0,5.0,2.0,2.0
+2026-11-29,B_web_nomemory,Q24_bin10,,26,0.1538,0.3679,0.0,0.0,1.0,0.0,0.0
+2026-11-29,B_web_nomemory,Q24_bin2,,26,5.4615,1.8811,5.0,3.0,10.0,5.0,5.0
+2026-11-29,B_web_nomemory,Q24_bin3,,26,18.8462,4.9614,20.0,10.0,35.0,15.0,20.0
+2026-11-29,B_web_nomemory,Q24_bin4,,26,32.5,5.0616,35.0,20.0,43.0,30.0,35.0
+2026-11-29,B_web_nomemory,Q24_bin5,,26,27.7692,6.5685,25.0,15.0,45.0,25.0,30.0
+2026-11-29,B_web_nomemory,Q24_bin6,,26,7.7692,2.8044,8.0,3.0,15.0,7.0,8.0
+2026-11-29,B_web_nomemory,Q24_bin7,,26,2.9231,0.9767,3.0,1.0,5.0,3.0,3.0
+2026-11-29,B_web_nomemory,Q24_bin8,,26,1.2308,0.5144,1.0,1.0,3.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q24_bin9,,26,0.8462,0.3679,1.0,0.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q24_binmean,Earnings-growth probabilities by range (12 months): mean using bin midpoints,26,2.9342,0.6846,2.95,1.46,4.73,2.6025,3.04
+2026-11-29,B_web_nomemory,Q25v2,Household income: increase or decrease? (12 months),40,1.25,0.6699,1.0,1.0,3.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q25v2part2,Expected household income change (%),40,2.2125,2.4674,3.0,-5.0,10.0,2.0,3.0
+2026-11-29,B_web_nomemory,Q26v2,Household spending: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q26v2part2,Expected household spending change (%),40,4.075,0.4319,4.0,3.0,6.0,4.0,4.0
+2026-11-29,B_web_nomemory,Q27v2,Taxes at same income: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q27v2part2,Expected change in taxes (%),40,2.025,0.2519,2.0,1.0,3.0,2.0,2.0
+2026-11-29,B_web_nomemory,Q28,Credit access vs 12 months ago,40,1.975,0.1581,2.0,1.0,2.0,2.0,2.0
+2026-11-29,B_web_nomemory,Q29,Credit access 12 months from now,40,2.025,0.1581,2.0,2.0,3.0,2.0,2.0
+2026-11-29,B_web_nomemory,Q3,Chance of moving home (12 months),40,4.825,2.147,5.0,2.0,10.0,5.0,5.0
+2026-11-29,B_web_nomemory,Q30new,Chance of missing a minimum debt payment (3 months),40,8.3,5.5062,5.0,1.0,25.0,5.0,10.0
+2026-11-29,B_web_nomemory,Q31v2,National home prices: increase or decrease? (12 months),40,2.35,0.9487,3.0,1.0,3.0,1.0,3.0
+2026-11-29,B_web_nomemory,Q31v2part2,Expected national home price change (%),40,-0.825,1.883,-2.0,-3.0,2.5,-2.0,1.25
+2026-11-29,B_web_nomemory,Q4new,Chance U.S. unemployment is higher (12 months),40,54.625,3.6493,55.0,45.0,60.0,55.0,55.0
+2026-11-29,B_web_nomemory,Q5new,Chance savings interest rates are higher (12 months),40,60.375,5.2364,60.0,40.0,70.0,60.0,65.0
+2026-11-29,B_web_nomemory,Q6new,Chance U.S. stock prices are higher (12 months),40,52.5,5.1887,55.0,45.0,65.0,50.0,55.0
+2026-11-29,B_web_nomemory,Q8v2,Inflation or deflation? (next 12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q8v2part2,Expected inflation rate (next 12 months),40,3.84,0.3225,4.0,3.5,4.5,3.5,4.0
+2026-11-29,B_web_nomemory,Q9_bin1,,40,1.675,1.1183,1.0,0.0,5.0,1.0,2.0
+2026-11-29,B_web_nomemory,Q9_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,B_web_nomemory,Q9_bin2,,40,4.725,2.6697,4.0,2.0,10.0,3.0,5.5
+2026-11-29,B_web_nomemory,Q9_bin3,,40,30.825,9.8655,30.0,15.0,55.0,21.5,38.0
+2026-11-29,B_web_nomemory,Q9_bin4,,40,43.325,8.6747,45.0,25.0,60.0,35.0,50.0
+2026-11-29,B_web_nomemory,Q9_bin5,,40,16.25,4.539,17.0,6.0,25.0,14.0,20.0
+2026-11-29,B_web_nomemory,Q9_bin6,,40,2.5,1.0377,2.0,1.0,6.0,2.0,3.0
+2026-11-29,B_web_nomemory,Q9_bin7,,40,0.675,0.4743,1.0,0.0,1.0,0.0,1.0
+2026-11-29,B_web_nomemory,Q9_bin8,,40,0.025,0.1581,0.0,0.0,1.0,0.0,0.0
+2026-11-29,B_web_nomemory,Q9_bin9,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,B_web_nomemory,Q9_binmean,Inflation probabilities by range (next 12 months): mean using bin midpoints,40,3.972,0.6257,3.785,3.0,5.52,3.425,4.38
+2026-11-29,B_web_nomemory,Q9bv2,Inflation or deflation? (12 months starting 2 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q9bv2part2,Expected inflation rate (2–3 years ahead),40,3.1,0.232,3.0,2.5,3.5,3.0,3.0
+2026-11-29,B_web_nomemory,Q9c_bin1,,40,1.425,0.636,1.0,1.0,3.0,1.0,2.0
+2026-11-29,B_web_nomemory,Q9c_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,B_web_nomemory,Q9c_bin2,,40,4.025,1.349,4.0,2.0,7.0,3.0,5.0
+2026-11-29,B_web_nomemory,Q9c_bin3,,40,24.375,4.3717,25.0,15.0,35.0,20.0,25.0
+2026-11-29,B_web_nomemory,Q9c_bin4,,40,43.875,4.1522,45.0,35.0,55.0,40.0,45.0
+2026-11-29,B_web_nomemory,Q9c_bin5,,40,20.625,4.1491,20.0,12.0,37.0,19.0,22.0
+2026-11-29,B_web_nomemory,Q9c_bin6,,40,4.175,1.1297,4.0,2.0,8.0,3.75,5.0
+2026-11-29,B_web_nomemory,Q9c_bin7,,40,1.15,0.5335,1.0,0.0,2.0,1.0,1.0
+2026-11-29,B_web_nomemory,Q9c_bin8,,40,0.35,0.483,0.0,0.0,1.0,0.0,1.0
+2026-11-29,B_web_nomemory,Q9c_bin9,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,B_web_nomemory,Q9c_binmean,Inflation probabilities by range (2–3 years ahead): mean using bin midpoints,40,3.4898,0.3418,3.44,2.58,4.34,3.3325,3.65
+2026-11-29,B_web_nomemory,Q9new2_bin1,,40,1.45,0.597,1.0,1.0,3.0,1.0,2.0
+2026-11-29,B_web_nomemory,Q9new2_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,B_web_nomemory,Q9new2_bin2,,40,4.0,1.1547,4.0,2.0,7.0,3.0,5.0
+2026-11-29,B_web_nomemory,Q9new2_bin3,,40,24.025,3.9774,25.0,15.0,35.0,20.0,25.0
+2026-11-29,B_web_nomemory,Q9new2_bin4,,40,43.575,3.7477,45.0,35.0,53.0,40.0,45.0
+2026-11-29,B_web_nomemory,Q9new2_bin5,,40,21.05,3.922,21.0,12.0,37.0,19.75,22.25
+2026-11-29,B_web_nomemory,Q9new2_bin6,,40,4.35,1.1447,4.0,2.0,8.0,4.0,5.0
+2026-11-29,B_web_nomemory,Q9new2_bin7,,40,1.2,0.5639,1.0,0.0,2.0,1.0,2.0
+2026-11-29,B_web_nomemory,Q9new2_bin8,,40,0.35,0.483,0.0,0.0,1.0,0.0,1.0
+2026-11-29,B_web_nomemory,Q9new2_bin9,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,B_web_nomemory,Q9new2_binmean,Inflation probabilities by range (4–5 years ahead): mean using bin midpoints,40,3.4618,0.3067,3.42,2.58,4.14,3.335,3.65
+2026-11-29,C_noweb_memory,C1_bin1,,40,1.775,0.6197,2.0,1.0,3.0,1.0,2.0
+2026-11-29,C_noweb_memory,C1_bin10,,40,0.3125,0.7222,0.0,0.0,4.0,0.0,0.125
+2026-11-29,C_noweb_memory,C1_bin2,,40,5.1,1.6298,5.0,1.0,10.0,5.0,5.0
+2026-11-29,C_noweb_memory,C1_bin3,,40,19.35,4.2761,20.0,5.0,30.0,18.0,20.0
+2026-11-29,C_noweb_memory,C1_bin4,,40,33.3,6.862,33.5,10.0,50.0,30.0,35.0
+2026-11-29,C_noweb_memory,C1_bin5,,40,24.075,4.6761,25.0,15.0,40.0,20.0,25.0
+2026-11-29,C_noweb_memory,C1_bin6,,40,8.825,3.0625,8.0,4.0,20.0,7.0,10.0
+2026-11-29,C_noweb_memory,C1_bin7,,40,4.15,3.1909,3.0,1.0,22.0,3.0,5.0
+2026-11-29,C_noweb_memory,C1_bin8,,40,2.1,2.296,2.0,0.0,15.0,1.0,2.25
+2026-11-29,C_noweb_memory,C1_bin9,,40,1.0125,1.053,1.0,0.0,7.0,1.0,1.0
+2026-11-29,C_noweb_memory,C1_binmean,Home-price-change probabilities by range (12 months): mean using bin midpoints,40,2.6755,0.9123,2.9,-2.03,3.78,2.43,3.13
+2026-11-29,C_noweb_memory,C2,National home prices: increase or decrease? (2–3 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,C2part2,"Expected national home price change, 2–3 years ahead (%)",40,2.65,0.5089,3.0,2.0,3.5,2.0,3.0
+2026-11-29,C_noweb_memory,C3,U.S. government debt: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,C3part2,Expected change in U.S. government debt (%),40,4.7125,0.6969,5.0,3.0,5.0,5.0,5.0
+2026-11-29,C_noweb_memory,C4_1,,40,2.6125,0.5125,3.0,2.0,3.5,2.0,3.0
+2026-11-29,C_noweb_memory,C4_2,,40,3.375,0.477,3.0,3.0,4.0,3.0,4.0
+2026-11-29,C_noweb_memory,C4_3,,40,4.375,0.4903,4.0,4.0,5.0,4.0,5.0
+2026-11-29,C_noweb_memory,C4_4,,40,3.95,0.2207,4.0,3.0,4.0,4.0,4.0
+2026-11-29,C_noweb_memory,C4_5,,40,3.1,0.3038,3.0,3.0,4.0,3.0,3.0
+2026-11-29,C_noweb_memory,C4_6,,40,4.1,1.0573,5.0,2.0,5.0,3.0,5.0
+2026-11-29,C_noweb_memory,ES2,Paid employees in own business,3,4.6667,4.1633,6.0,0.0,8.0,3.0,7.0
+2026-11-29,C_noweb_memory,ES3new,Chance own business has more workers (12 months),3,31.6667,18.9297,40.0,10.0,45.0,25.0,42.5
+2026-11-29,C_noweb_memory,ES4,"Self-employed hours per week, last 4 weeks",4,31.25,13.1498,30.0,20.0,45.0,20.0,41.25
+2026-11-29,C_noweb_memory,ES5,"Self-employed hours per week, next 4 weeks",4,31.25,13.1498,30.0,20.0,45.0,20.0,41.25
+2026-11-29,C_noweb_memory,Q1,Household finances vs 12 months ago,40,2.85,0.4267,3.0,2.0,4.0,3.0,3.0
+2026-11-29,C_noweb_memory,Q11,Number of jobs,26,1.3462,0.7971,1.0,1.0,4.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q12new,Works for someone else or self-employed,26,1.1538,0.3679,1.0,1.0,2.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q13new,Chance of losing main job (12 months),22,10.4545,3.7509,10.0,5.0,20.0,10.0,10.0
+2026-11-29,C_noweb_memory,Q14new,Chance of leaving main job voluntarily (12 months),22,11.1364,4.3457,10.0,5.0,25.0,10.0,13.75
+2026-11-29,C_noweb_memory,Q15,Currently looking for a job?,1,1.0,,1.0,1.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q16,Months unemployed,1,2.0,,2.0,2.0,2.0,2.0,2.0
+2026-11-29,C_noweb_memory,Q17new,Chance of finding an acceptable job (12 months),1,70.0,,70.0,70.0,70.0,70.0,70.0
+2026-11-29,C_noweb_memory,Q18new,Chance of finding an acceptable job (3 months),1,35.0,,35.0,35.0,35.0,35.0,35.0
+2026-11-29,C_noweb_memory,Q1a,Inflation or deflation? (12 months starting 4 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q1apart2,Expected inflation rate (4–5 years ahead),40,2.8625,0.2993,3.0,2.5,3.5,2.5,3.0
+2026-11-29,C_noweb_memory,Q2,Household finances 12 months from now,40,3.425,0.636,3.5,2.0,4.0,3.0,4.0
+2026-11-29,C_noweb_memory,Q20new,Chance of starting to look for work (12 months),8,4.5,2.6726,5.0,2.0,10.0,2.0,5.0
+2026-11-29,C_noweb_memory,Q21new,Chance of starting to look for work (3 months),8,2.0,1.3093,2.0,1.0,5.0,1.0,2.0
+2026-11-29,C_noweb_memory,Q22new,Chance of finding a job within 3 months if job lost now,22,68.4091,10.6219,70.0,40.0,80.0,66.25,75.0
+2026-11-29,C_noweb_memory,Q23v2,Earnings change in same job: increase or decrease? (12 months),26,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q23v2part2,Expected earnings change in same job (%),26,2.9231,0.4624,3.0,2.0,4.0,3.0,3.0
+2026-11-29,C_noweb_memory,Q24_bin1,,26,2.2308,0.9081,2.0,1.0,5.0,2.0,2.0
+2026-11-29,C_noweb_memory,Q24_bin10,,26,0.2115,0.4043,0.0,0.0,1.0,0.0,0.0
+2026-11-29,C_noweb_memory,Q24_bin2,,26,5.2692,1.7102,5.0,2.0,10.0,5.0,5.0
+2026-11-29,C_noweb_memory,Q24_bin3,,26,17.5385,3.952,20.0,8.0,25.0,15.0,20.0
+2026-11-29,C_noweb_memory,Q24_bin4,,26,32.3077,4.5234,35.0,20.0,40.0,30.0,35.0
+2026-11-29,C_noweb_memory,Q24_bin5,,26,28.6154,5.6432,27.5,20.0,44.0,25.0,30.0
+2026-11-29,C_noweb_memory,Q24_bin6,,26,8.4615,2.731,8.0,5.0,15.0,8.0,8.0
+2026-11-29,C_noweb_memory,Q24_bin7,,26,3.1538,0.7317,3.0,2.0,5.0,3.0,3.0
+2026-11-29,C_noweb_memory,Q24_bin8,,26,1.3077,0.6177,1.0,1.0,3.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q24_bin9,,26,0.9038,0.2835,1.0,0.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q24_binmean,Earnings-growth probabilities by range (12 months): mean using bin midpoints,26,2.7692,0.5836,2.95,1.14,3.89,2.6925,2.95
+2026-11-29,C_noweb_memory,Q25v2,Household income: increase or decrease? (12 months),40,1.15,0.5335,1.0,1.0,3.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q25v2part2,Expected household income change (%),40,2.5,2.1153,3.0,-5.0,10.0,2.0,3.0
+2026-11-29,C_noweb_memory,Q26v2,Household spending: increase or decrease? (12 months),40,1.05,0.3162,1.0,1.0,3.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q26v2part2,Expected household spending change (%),40,3.475,1.2245,4.0,-3.0,5.0,3.0,4.0
+2026-11-29,C_noweb_memory,Q27v2,Taxes at same income: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q27v2part2,Expected change in taxes (%),40,2.125,0.4199,2.0,1.0,3.5,2.0,2.0
+2026-11-29,C_noweb_memory,Q28,Credit access vs 12 months ago,40,2.0,0.0,2.0,2.0,2.0,2.0,2.0
+2026-11-29,C_noweb_memory,Q29,Credit access 12 months from now,40,2.85,0.3616,3.0,2.0,3.0,3.0,3.0
+2026-11-29,C_noweb_memory,Q3,Chance of moving home (12 months),40,5.375,2.9845,5.0,2.0,10.0,2.0,6.25
+2026-11-29,C_noweb_memory,Q30new,Chance of missing a minimum debt payment (3 months),40,7.2,4.9157,5.0,2.0,25.0,5.0,10.0
+2026-11-29,C_noweb_memory,Q31v2,National home prices: increase or decrease? (12 months),40,1.05,0.3162,1.0,1.0,3.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q31v2part2,Expected national home price change (%),40,2.525,0.8984,3.0,-2.0,3.5,2.0,3.0
+2026-11-29,C_noweb_memory,Q4new,Chance U.S. unemployment is higher (12 months),40,53.5,3.4344,55.0,45.0,60.0,50.0,55.0
+2026-11-29,C_noweb_memory,Q5new,Chance savings interest rates are higher (12 months),40,50.875,3.5604,50.0,45.0,60.0,50.0,51.25
+2026-11-29,C_noweb_memory,Q6new,Chance U.S. stock prices are higher (12 months),40,57.625,5.66,60.0,45.0,70.0,55.0,60.0
+2026-11-29,C_noweb_memory,Q8v2,Inflation or deflation? (next 12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q8v2part2,Expected inflation rate (next 12 months),40,3.2125,0.2747,3.0,3.0,4.0,3.0,3.5
+2026-11-29,C_noweb_memory,Q9_bin1,,40,1.1125,0.3488,1.0,0.5,2.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q9_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,C_noweb_memory,Q9_bin2,,40,2.525,0.9334,2.0,1.0,5.0,2.0,3.0
+2026-11-29,C_noweb_memory,Q9_bin3,,40,16.425,5.2325,15.0,8.0,30.0,14.25,20.0
+2026-11-29,C_noweb_memory,Q9_bin4,,40,48.8,6.0857,50.0,35.0,60.0,45.0,55.0
+2026-11-29,C_noweb_memory,Q9_bin5,,40,24.95,4.7228,25.0,14.0,38.0,22.0,28.25
+2026-11-29,C_noweb_memory,Q9_bin6,,40,4.75,1.9839,4.0,1.0,10.0,4.0,5.0
+2026-11-29,C_noweb_memory,Q9_bin7,,40,1.1,0.3789,1.0,0.0,2.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q9_bin8,,40,0.335,0.4715,0.0,0.0,1.0,0.0,1.0
+2026-11-29,C_noweb_memory,Q9_bin9,,40,0.0025,0.0158,0.0,0.0,0.1,0.0,0.0
+2026-11-29,C_noweb_memory,Q9_binmean,Inflation probabilities by range (next 12 months): mean using bin midpoints,40,3.0064,0.3223,3.04,2.11,3.56,2.84,3.255
+2026-11-29,C_noweb_memory,Q9bv2,Inflation or deflation? (12 months starting 2 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,C_noweb_memory,Q9bv2part2,Expected inflation rate (2–3 years ahead),40,2.8625,0.2993,3.0,2.5,3.5,2.5,3.0
+2026-11-29,C_noweb_memory,Q9c_bin1,,40,1.3125,0.4895,1.0,0.5,2.0,1.0,2.0
+2026-11-29,C_noweb_memory,Q9c_bin10,,40,0.0025,0.0158,0.0,0.0,0.1,0.0,0.0
+2026-11-29,C_noweb_memory,Q9c_bin2,,40,3.05,1.2184,3.0,1.0,6.0,2.0,4.0
+2026-11-29,C_noweb_memory,Q9c_bin3,,40,17.75,3.6073,17.5,10.0,25.0,15.0,20.0
+2026-11-29,C_noweb_memory,Q9c_bin4,,40,43.475,4.546,42.5,35.0,55.0,40.0,45.5
+2026-11-29,C_noweb_memory,Q9c_bin5,,40,25.4,3.9013,25.0,18.0,32.0,22.75,30.0
+2026-11-29,C_noweb_memory,Q9c_bin6,,40,6.5,1.9871,6.0,4.0,10.0,5.0,8.0
+2026-11-29,C_noweb_memory,Q9c_bin7,,40,1.675,0.6558,2.0,1.0,3.0,1.0,2.0
+2026-11-29,C_noweb_memory,Q9c_bin8,,40,0.7,0.4641,1.0,0.0,1.0,0.0,1.0
+2026-11-29,C_noweb_memory,Q9c_bin9,,40,0.135,0.3371,0.0,0.0,1.0,0.0,0.0
+2026-11-29,C_noweb_memory,Q9c_binmean,Inflation probabilities by range (2–3 years ahead): mean using bin midpoints,40,2.9409,0.3556,2.915,2.146,3.74,2.6775,3.195
+2026-11-29,C_noweb_memory,Q9new2_bin1,,40,1.4875,0.7637,1.0,0.5,3.0,1.0,2.0
+2026-11-29,C_noweb_memory,Q9new2_bin10,,40,0.0025,0.0158,0.0,0.0,0.1,0.0,0.0
+2026-11-29,C_noweb_memory,Q9new2_bin2,,40,3.35,1.4944,3.0,1.0,7.0,2.0,5.0
+2026-11-29,C_noweb_memory,Q9new2_bin3,,40,17.975,3.7859,17.5,10.0,25.0,15.0,20.0
+2026-11-29,C_noweb_memory,Q9new2_bin4,,40,42.45,4.7607,40.0,35.0,55.0,40.0,45.0
+2026-11-29,C_noweb_memory,Q9new2_bin5,,40,25.25,4.1184,25.0,17.0,32.0,22.75,28.5
+2026-11-29,C_noweb_memory,Q9new2_bin6,,40,6.725,2.063,6.5,4.0,10.0,5.0,8.0
+2026-11-29,C_noweb_memory,Q9new2_bin7,,40,1.8,0.6869,2.0,1.0,3.0,1.0,2.0
+2026-11-29,C_noweb_memory,Q9new2_bin8,,40,0.725,0.4522,1.0,0.0,1.0,0.0,1.0
+2026-11-29,C_noweb_memory,Q9new2_bin9,,40,0.235,0.4222,0.0,0.0,1.0,0.0,0.1
+2026-11-29,C_noweb_memory,Q9new2_binmean,Inflation probabilities by range (4–5 years ahead): mean using bin midpoints,40,2.9592,0.3881,2.94,2.146,3.87,2.6775,3.2325
+2026-11-29,D_web_memory,C1_bin1,,40,1.725,0.5541,2.0,0.0,3.0,1.0,2.0
+2026-11-29,D_web_memory,C1_bin10,,40,0.775,0.8619,1.0,0.0,4.0,0.0,1.0
+2026-11-29,D_web_memory,C1_bin2,,40,4.9,1.277,5.0,2.0,8.0,5.0,5.0
+2026-11-29,D_web_memory,C1_bin3,,40,18.15,4.0608,20.0,5.0,25.0,15.0,20.0
+2026-11-29,D_web_memory,C1_bin4,,40,26.725,5.5838,25.0,10.0,38.0,25.0,30.0
+2026-11-29,D_web_memory,C1_bin5,,40,24.9,3.815,25.0,12.0,36.0,25.0,25.0
+2026-11-29,D_web_memory,C1_bin6,,40,11.8,4.4098,11.0,8.0,30.0,10.0,12.0
+2026-11-29,D_web_memory,C1_bin7,,40,6.25,3.0192,5.5,3.0,20.0,5.0,7.0
+2026-11-29,D_web_memory,C1_bin8,,40,3.425,1.8931,3.0,1.0,10.0,2.0,4.0
+2026-11-29,D_web_memory,C1_bin9,,40,1.35,1.0013,1.0,1.0,6.0,1.0,1.0
+2026-11-29,D_web_memory,C1_binmean,Home-price-change probabilities by range (12 months): mean using bin midpoints,40,2.1168,0.9038,2.34,-1.6,3.07,1.9,2.66
+2026-11-29,D_web_memory,C2,National home prices: increase or decrease? (2–3 years ahead),40,1.05,0.3162,1.0,1.0,3.0,1.0,1.0
+2026-11-29,D_web_memory,C2part2,"Expected national home price change, 2–3 years ahead (%)",40,2.2125,0.8312,2.0,-2.0,3.5,2.0,3.0
+2026-11-29,D_web_memory,C3,U.S. government debt: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,D_web_memory,C3part2,Expected change in U.S. government debt (%),40,5.0,0.2265,5.0,4.0,6.0,5.0,5.0
+2026-11-29,D_web_memory,C4_1,,40,2.025,1.4586,2.0,-2.0,5.0,2.0,3.0
+2026-11-29,D_web_memory,C4_2,,40,4.1875,0.4189,4.0,3.5,5.0,4.0,4.0
+2026-11-29,D_web_memory,C4_3,,40,5.1,0.3038,5.0,5.0,6.0,5.0,5.0
+2026-11-29,D_web_memory,C4_4,,40,4.025,0.1581,4.0,4.0,5.0,4.0,4.0
+2026-11-29,D_web_memory,C4_5,,40,3.275,0.4522,3.0,3.0,4.0,3.0,4.0
+2026-11-29,D_web_memory,C4_6,,40,4.825,0.5495,5.0,3.0,5.0,5.0,5.0
+2026-11-29,D_web_memory,ES2,Paid employees in own business,3,4.6667,4.1633,6.0,0.0,8.0,3.0,7.0
+2026-11-29,D_web_memory,ES3new,Chance own business has more workers (12 months),3,33.3333,7.6376,35.0,25.0,40.0,30.0,37.5
+2026-11-29,D_web_memory,ES4,"Self-employed hours per week, last 4 weeks",4,29.0,12.8062,30.0,16.0,40.0,19.0,40.0
+2026-11-29,D_web_memory,ES5,"Self-employed hours per week, next 4 weeks",4,29.0,12.8062,30.0,16.0,40.0,19.0,40.0
+2026-11-29,D_web_memory,Q1,Household finances vs 12 months ago,40,2.25,0.4935,2.0,1.0,3.0,2.0,3.0
+2026-11-29,D_web_memory,Q11,Number of jobs,26,1.3462,0.7971,1.0,1.0,4.0,1.0,1.0
+2026-11-29,D_web_memory,Q12new,Works for someone else or self-employed,26,1.1538,0.3679,1.0,1.0,2.0,1.0,1.0
+2026-11-29,D_web_memory,Q13new,Chance of losing main job (12 months),22,13.8636,4.8628,15.0,5.0,25.0,10.0,15.0
+2026-11-29,D_web_memory,Q14new,Chance of leaving main job voluntarily (12 months),22,12.0455,3.9818,10.0,5.0,20.0,10.0,15.0
+2026-11-29,D_web_memory,Q15,Currently looking for a job?,1,1.0,,1.0,1.0,1.0,1.0,1.0
+2026-11-29,D_web_memory,Q16,Months unemployed,1,1.0,,1.0,1.0,1.0,1.0,1.0
+2026-11-29,D_web_memory,Q17new,Chance of finding an acceptable job (12 months),1,65.0,,65.0,65.0,65.0,65.0,65.0
+2026-11-29,D_web_memory,Q18new,Chance of finding an acceptable job (3 months),1,30.0,,30.0,30.0,30.0,30.0,30.0
+2026-11-29,D_web_memory,Q1a,Inflation or deflation? (12 months starting 4 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,D_web_memory,Q1apart2,Expected inflation rate (4–5 years ahead),40,3.0925,0.2749,3.0,2.5,3.5,3.0,3.275
+2026-11-29,D_web_memory,Q2,Household finances 12 months from now,40,3.1,0.5905,3.0,2.0,4.0,3.0,3.0
+2026-11-29,D_web_memory,Q20new,Chance of starting to look for work (12 months),8,5.75,5.9462,5.0,2.0,20.0,2.0,5.0
+2026-11-29,D_web_memory,Q21new,Chance of starting to look for work (3 months),8,2.0,1.3093,2.0,1.0,5.0,1.0,2.0
+2026-11-29,D_web_memory,Q22new,Chance of finding a job within 3 months if job lost now,22,67.2727,10.0862,70.0,40.0,80.0,62.5,73.75
+2026-11-29,D_web_memory,Q23v2,Earnings change in same job: increase or decrease? (12 months),26,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,D_web_memory,Q23v2part2,Expected earnings change in same job (%),26,2.9423,0.4081,3.0,2.0,4.0,3.0,3.0
+2026-11-29,D_web_memory,Q24_bin1,,26,2.2692,0.7776,2.0,1.0,5.0,2.0,2.75
+2026-11-29,D_web_memory,Q24_bin10,,26,0.2308,0.4297,0.0,0.0,1.0,0.0,0.0
+2026-11-29,D_web_memory,Q24_bin2,,26,5.3462,1.5986,5.0,2.0,10.0,5.0,5.0
+2026-11-29,D_web_memory,Q24_bin3,,26,18.1538,3.331,20.0,10.0,25.0,15.75,20.0
+2026-11-29,D_web_memory,Q24_bin4,,26,31.5769,4.8512,32.5,20.0,38.0,30.0,35.0
+2026-11-29,D_web_memory,Q24_bin5,,26,28.2308,6.6472,25.0,20.0,50.0,25.0,30.0
+2026-11-29,D_web_memory,Q24_bin6,,26,8.5385,2.2844,8.0,5.0,15.0,8.0,10.0
+2026-11-29,D_web_memory,Q24_bin7,,26,3.2692,0.919,3.0,2.0,5.0,3.0,4.0
+2026-11-29,D_web_memory,Q24_bin8,,26,1.4615,0.8115,1.0,1.0,4.0,1.0,2.0
+2026-11-29,D_web_memory,Q24_bin9,,26,0.9231,0.3922,1.0,0.0,2.0,1.0,1.0
+2026-11-29,D_web_memory,Q24_binmean,Earnings-growth probabilities by range (12 months): mean using bin midpoints,26,2.7754,0.5127,2.88,1.46,3.73,2.5625,3.1225
+2026-11-29,D_web_memory,Q25v2,Household income: increase or decrease? (12 months),40,1.15,0.5335,1.0,1.0,3.0,1.0,1.0
+2026-11-29,D_web_memory,Q25v2part2,Expected household income change (%),40,2.425,2.283,3.0,-5.0,10.0,2.0,3.0
+2026-11-29,D_web_memory,Q26v2,Household spending: increase or decrease? (12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,D_web_memory,Q26v2part2,Expected household spending change (%),40,4.325,0.5834,4.0,3.0,5.0,4.0,5.0
+2026-11-29,D_web_memory,Q27v2,Taxes at same income: increase or decrease? (12 months),40,1.05,0.3162,1.0,1.0,3.0,1.0,1.0
+2026-11-29,D_web_memory,Q27v2part2,Expected change in taxes (%),40,1.9625,1.1788,2.0,-5.0,3.0,2.0,2.0
+2026-11-29,D_web_memory,Q28,Credit access vs 12 months ago,40,1.65,0.483,2.0,1.0,2.0,1.0,2.0
+2026-11-29,D_web_memory,Q29,Credit access 12 months from now,40,2.025,0.1581,2.0,2.0,3.0,2.0,2.0
+2026-11-29,D_web_memory,Q3,Chance of moving home (12 months),40,4.575,2.5001,5.0,2.0,10.0,2.0,5.0
+2026-11-29,D_web_memory,Q30new,Chance of missing a minimum debt payment (3 months),40,9.825,10.6576,5.0,0.0,60.0,5.0,15.0
+2026-11-29,D_web_memory,Q31v2,National home prices: increase or decrease? (12 months),40,1.15,0.5335,1.0,1.0,3.0,1.0,1.0
+2026-11-29,D_web_memory,Q31v2part2,Expected national home price change (%),40,1.7875,1.1706,2.0,-2.0,3.5,2.0,2.0
+2026-11-29,D_web_memory,Q4new,Chance U.S. unemployment is higher (12 months),40,59.125,3.18,60.0,55.0,65.0,55.0,60.0
+2026-11-29,D_web_memory,Q5new,Chance savings interest rates are higher (12 months),40,60.375,5.7051,60.0,50.0,75.0,55.0,65.0
+2026-11-29,D_web_memory,Q6new,Chance U.S. stock prices are higher (12 months),40,52.0,5.4065,50.0,35.0,60.0,50.0,55.0
+2026-11-29,D_web_memory,Q8v2,Inflation or deflation? (next 12 months),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,D_web_memory,Q8v2part2,Expected inflation rate (next 12 months),40,4.115,0.2887,4.0,3.5,4.5,4.0,4.5
+2026-11-29,D_web_memory,Q9_bin1,,40,1.475,0.64,1.5,0.0,3.0,1.0,2.0
+2026-11-29,D_web_memory,Q9_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,D_web_memory,Q9_bin2,,40,4.875,1.7422,5.0,2.0,10.0,4.0,5.0
+2026-11-29,D_web_memory,Q9_bin3,,40,36.425,9.2151,35.0,18.0,55.0,30.0,45.0
+2026-11-29,D_web_memory,Q9_bin4,,40,39.325,6.8888,39.0,30.0,55.0,35.0,42.75
+2026-11-29,D_web_memory,Q9_bin5,,40,14.575,4.5171,14.5,7.0,24.0,11.5,17.25
+2026-11-29,D_web_memory,Q9_bin6,,40,2.4,0.9819,2.0,1.0,4.0,2.0,3.0
+2026-11-29,D_web_memory,Q9_bin7,,40,0.825,0.4465,1.0,0.0,2.0,1.0,1.0
+2026-11-29,D_web_memory,Q9_bin8,,40,0.1,0.3038,0.0,0.0,1.0,0.0,0.0
+2026-11-29,D_web_memory,Q9_bin9,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,D_web_memory,Q9_binmean,Inflation probabilities by range (next 12 months): mean using bin midpoints,40,4.1502,0.4969,3.99,3.2,5.14,3.78,4.585
+2026-11-29,D_web_memory,Q9bv2,Inflation or deflation? (12 months starting 2 years ahead),40,1.0,0.0,1.0,1.0,1.0,1.0,1.0
+2026-11-29,D_web_memory,Q9bv2part2,Expected inflation rate (2–3 years ahead),40,3.155,0.3029,3.0,2.5,3.5,3.0,3.5
+2026-11-29,D_web_memory,Q9c_bin1,,40,1.025,0.4229,1.0,0.0,2.0,1.0,1.0
+2026-11-29,D_web_memory,Q9c_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,D_web_memory,Q9c_bin2,,40,3.25,0.9268,3.0,1.0,6.0,3.0,3.0
+2026-11-29,D_web_memory,Q9c_bin3,,40,24.0,4.899,25.0,15.0,35.0,20.0,25.0
+2026-11-29,D_web_memory,Q9c_bin4,,40,44.425,3.4707,45.0,40.0,55.0,41.5,45.0
+2026-11-29,D_web_memory,Q9c_bin5,,40,21.525,4.2365,21.0,14.0,30.0,18.0,25.0
+2026-11-29,D_web_memory,Q9c_bin6,,40,4.275,1.1544,4.0,3.0,8.0,3.0,5.0
+2026-11-29,D_web_memory,Q9c_bin7,,40,1.125,0.5158,1.0,0.0,2.0,1.0,1.0
+2026-11-29,D_web_memory,Q9c_bin8,,40,0.35,0.483,0.0,0.0,1.0,0.0,1.0
+2026-11-29,D_web_memory,Q9c_bin9,,40,0.025,0.1581,0.0,0.0,1.0,0.0,0.0
+2026-11-29,D_web_memory,Q9c_binmean,Inflation probabilities by range (2–3 years ahead): mean using bin midpoints,40,3.3565,0.3283,3.375,2.65,4.16,3.155,3.52
+2026-11-29,D_web_memory,Q9new2_bin1,,40,1.075,0.4743,1.0,0.0,2.0,1.0,1.0
+2026-11-29,D_web_memory,Q9new2_bin10,,40,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11-29,D_web_memory,Q9new2_bin2,,40,3.175,0.9306,3.0,1.0,6.0,3.0,3.0
+2026-11-29,D_web_memory,Q9new2_bin3,,40,23.325,4.859,23.5,15.0,35.0,20.0,25.0
+2026-11-29,D_web_memory,Q9new2_bin4,,40,43.9,3.4478,45.0,40.0,55.0,40.0,45.0
+2026-11-29,D_web_memory,Q9new2_bin5,,40,22.3,4.2979,22.0,14.0,30.0,19.75,25.0
+2026-11-29,D_web_memory,Q9new2_bin6,,40,4.525,1.2808,4.0,3.0,8.0,3.75,5.0
+2026-11-29,D_web_memory,Q9new2_bin7,,40,1.275,0.5986,1.0,0.0,2.0,1.0,2.0
+2026-11-29,D_web_memory,Q9new2_bin8,,40,0.4,0.4961,0.0,0.0,1.0,0.0,1.0
+2026-11-29,D_web_memory,Q9new2_bin9,,40,0.025,0.1581,0.0,0.0,1.0,0.0,0.0
+2026-11-29,D_web_memory,Q9new2_binmean,Inflation probabilities by range (4–5 years ahead): mean using bin midpoints,40,3.2975,0.3348,3.325,2.65,4.16,3.105,3.4875
