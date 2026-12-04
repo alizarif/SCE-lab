@@ -9,3 +9,5 @@
 2026-12-04 13:11:30 INFO … 150 / 190 interviews done · $1.68 so far
 2026-12-04 13:12:07 INFO … 175 / 190 interviews done · $1.95 so far
 2026-12-04 13:12:50 INFO finished: 190 interviews done, 0 failed, 0 postponed to the next run · 0 question errors · cost $2.1652 · 5.8 min
+2026-12-04 20:42:49 INFO === SCE monthly survey · run date 2026-12-04 · model openai/gpt-6-luna ===
+2026-12-04 20:42:50 INFO wave 2026-12 · 1200 participants · 38 scheduled today · 5 arms · 0 interviews to do (0 left over from earlier days)
