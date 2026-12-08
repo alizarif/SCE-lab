@@ -53,6 +53,9 @@ PERSONA_SALT = os.environ.get("SCE_PERSONA_SALT", "sce-lab persona key v1")
 # Ranges of the New York Fed's "distribution of expected inflation" chart (share of people in each range).
 DIST_ITEMS = ["Q9_binmean", "Q9c_binmean", "Q9new2_binmean", "Q8v2part2", "Q9bv2part2", "Q1apart2"]
 DIST_EDGES = [-np.inf, 0, 1, 2, 3, 4, np.inf]
+# Months kept in the files that grow every month, so each stays well under the dashboard's 15 MB upload limit.
+KEEP_MTD, KEEP_GROUPS, KEEP_NEWS = 12, 18, 6
+PERSONA_PREV_MONTH_UNTIL = 600   # persona files: also keep last month while this month has fewer E interviews than this
 DIST_NAMES = ["(-Inf, 0)", "[0,1)", "[1,2)", "[2,3)", "[3,4)", "[4, Inf)"]
 REAL_ITEMS = ["Q8v2part2", "Q9bv2part2", "Q1apart2", "Q9_binmean", "Q9c_binmean", "Q4new", "Q5new", "Q6new",
               "Q13new", "Q14new", "Q22new", "Q23v2part2", "Q25v2part2", "Q26v2part2", "Q27v2part2", "Q30new",
@@ -454,7 +457,7 @@ def main():
         # month to date (how the monthly number builds up day by day)
         mtd = []
         lvk = lv[lv["item"].isin(KEY)]
-        for w in waves:
+        for w in waves[-KEEP_MTD:]:
             sub = lvk[lvk["wave"] == w]
             for d in sorted(sub["date"].unique()):
                 s = stats(sub[sub["date"] <= d], ["arm"])
@@ -508,7 +511,7 @@ def main():
     # ---------- groups ----------
     grp = []
     if len(lv):
-        lvg = lv[lv["item"].isin(GROUP_ITEMS)].merge(people[["userid"] + [d for d, _ in GROUP_DIMS]], on="userid",
+        lvg = lv[lv["item"].isin(GROUP_ITEMS) & lv["wave"].isin(waves[-KEEP_GROUPS:])].merge(people[["userid"] + [d for d, _ in GROUP_DIMS]], on="userid",
                                                      how="left")
         for dim, dname in GROUP_DIMS:
             s = lvg.dropna(subset=[dim]).groupby(["wave", "arm", dim, "item"])["value"].agg(
@@ -601,12 +604,19 @@ def main():
     sizes["quality"] = write("quality", qual)
 
     # ---------- news the web arms read ----------
-    sizes["news"] = write("news", news(cfg, None))
+    sizes["news"] = write("news", news(cfg, set(waves[-KEEP_NEWS:]) if waves else None))
 
     sizes["queries"] = write("queries", queries(cfg, None))
 
     # ---------- version E persona by persona (pseudonymous key, coarse groups only) ----------
-    pn, pr, pp = persona_news(cfg, lv, people, set(waves[-2:]) if waves else None)   # last two months (size)
+    # the month in progress, plus last month while this one is still young (two full months would pass 15 MB)
+    pw = waves[-1:]
+    if len(waves) > 1 and not lg.empty:
+        custom = {a["id"] for a in cfg["arms"] if a.get("web_mode") == "custom"}
+        n_cur = int(((lg["wave"].astype(str) == waves[-1]) & lg["arm"].isin(custom) & (lg["status"] == "complete")).sum())
+        if n_cur < PERSONA_PREV_MONTH_UNTIL:
+            pw = waves[-2:]
+    pn, pr, pp = persona_news(cfg, lv, people, set(pw) if pw else None)
     sizes["persona_news"] = write("persona_news", pn)
     sizes["persona_reads"] = write("persona_reads", pr)
     sizes["persona_pages"] = write("persona_pages", pp)
