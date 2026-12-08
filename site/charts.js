@@ -30,7 +30,7 @@
         const kids = [S.el('div', { class: 'sce-tip-h' }, head)];
         for (const l of lines) {
           const r = S.el('div', { class: 'sce-tip-r' });
-          if (l.color) { const sw = S.el('i', { class: 'sce-sw' }); sw.style.background = l.color; r.append(sw); }
+          if (l.color) { const sw = S.el('i', { class: 'sce-sw' + (/haiku/i.test(l.name || '') ? ' sce-sw-hollow' : '') }); sw.style.background = l.color; sw.style.borderColor = l.color; r.append(sw); }
           r.append(document.createTextNode(l.name));
           if (l.value != null) r.append(S.el('b', null, l.value));
           kids.push(r);
@@ -61,8 +61,9 @@
   C.line = (box, o) => {
     const W = Math.max(280, box.clientWidth || 600), H = o.height || 300;
     const pts = o.series.flatMap((s) => s.points);
+    for (const s of o.series) if (/haiku/i.test(s.name || '')) s.dashed = true;      // second model: dashed
     if (!pts.length) { S.empty(box, o.emptyText || 'No answers yet.'); return; }
-    const ys = pts.flatMap((p) => [p.y, o.band ? p.lo : null, o.band ? p.hi : null]).filter((v) => v != null && !isNaN(v));
+    const ys = o.series.flatMap((s) => s.points.flatMap((p) => [p.y, o.band || s.whisker ? p.lo : null, o.band || s.whisker ? p.hi : null])).filter((v) => v != null && !isNaN(v));
     (o.refs || []).forEach((r) => ys.push(r.y));
     (o.extra || []).forEach((r) => ys.push(r.y));
     let [y0, y1] = d3.extent(ys);
@@ -73,10 +74,11 @@
     const ticks = y.ticks(5);
     const ml = Math.ceil(d3.max(ticks, (t) => C.textW(fy(t)))) + 12;
     const extraW = o.extra && o.extra.length ? (o.extraW || 90) : 0;
-    const mr = 14 + extraW;
+    const mr = 14 + extraW + (extraW ? 22 : 0);
     const xs = pts.map((p) => p.x);
     let [x0, x1] = d3.extent(xs);
     if (+x0 === +x1) { x0 = d3.utcDay.offset(x0, -1); x1 = d3.utcDay.offset(x1, 1); }
+    if (o.xDomain) [x0, x1] = o.xDomain;
     const x = (o.xScale || d3.scaleUtc)([x0, x1], [ml, W - mr]);
     const svg = svgIn(box, W, H);
     svg.attr('aria-label', o.aria || 'Line chart');
@@ -87,11 +89,6 @@
     const nT = Math.max(2, Math.min(o.xTicks || 8, Math.floor((W - ml - mr) / 70)));
     const xAxis = d3.axisBottom(x).ticks(nT).tickSizeOuter(0).tickFormat(o.xFmt || d3.utcFormat('%b %-d'));
     if (o.tickValues) xAxis.tickValues(o.tickValues);
-    else if (!o.xScale) {
-      const days = Array.from(new Set(xs.map((d) => +d))).sort((a, b) => a - b).map((d) => new Date(d));
-      if (days.length <= nT) xAxis.tickValues(days);
-      else xAxis.ticks(d3.utcDay.every(Math.ceil(days.length / nT)));
-    }
     svg.append('g').attr('transform', `translate(0,${H - 28})`).call(xAxis).call(cleanAxis);
     if (o.zero && y0 < 0) svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(0)).attr('y2', y(0))
       .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
@@ -102,18 +99,21 @@
     }
     for (const s of o.series) {
       const p = s.points.filter((d) => d.y != null && !isNaN(d.y)).sort((a, b) => a.x - b.x);
-      if (o.band) {
+      if (o.band && !s.noBand) {
         const b = p.filter((d) => d.lo != null && d.hi != null);
         if (b.length > 1) svg.append('path').datum(b).style('fill', s.color).attr('fill-opacity', s.bandOpacity || 0.1)
           .attr('d', d3.area().x((d) => x(d.x)).y0((d) => y(d.lo)).y1((d) => y(d.hi)));
         else if (b.length === 1) svg.append('line').attr('x1', x(b[0].x)).attr('x2', x(b[0].x)).attr('y1', y(b[0].lo)).attr('y2', y(b[0].hi))
           .style('stroke', s.color).attr('stroke-opacity', 0.35).attr('stroke-width', 6).attr('stroke-linecap', 'round');
       }
-      if (p.length > 1) svg.append('path').datum(p).style('fill', 'none').style('stroke', s.color).attr('stroke-width', 2)
+      if (s.whisker) svg.append('g').selectAll('line').data(p.filter((d) => d.lo != null && d.hi != null)).join('line')
+        .attr('x1', (d) => x(d.x)).attr('x2', (d) => x(d.x)).attr('y1', (d) => y(d.lo)).attr('y2', (d) => y(d.hi))
+        .style('stroke', s.color).attr('stroke-opacity', 0.45).attr('stroke-width', 3).attr('stroke-linecap', 'round');
+      if (p.length > 1 && !s.noLine) svg.append('path').datum(p).style('fill', 'none').style('stroke', s.color).attr('stroke-width', s.width || 2)
         .attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('stroke-dasharray', s.dashed ? '5 4' : null)
         .attr('d', d3.line().x((d) => x(d.x)).y((d) => y(d.y)));
       svg.append('g').selectAll('circle').data(p).join('circle').attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.y))
-        .attr('r', p.length > 40 ? 0 : 3).style('fill', s.color);
+        .attr('r', s.r != null ? s.r : p.length > 40 ? 0 : 3).style('fill', s.color).style('stroke', s.r ? 'var(--color-panel)' : null).attr('stroke-width', s.r ? 1.5 : null);
     }
     // dots outside the time axis (e.g. personas this month), in their own column on the right
     if (o.extra && o.extra.length) {
@@ -140,6 +140,7 @@
         hot.selectAll('*').remove();
         for (const s of o.series) {
           const d = s.points.find((p) => +p.x === xx);
+          if (s.skipTip) continue;
           if (!d || d.y == null) continue;
           hot.append('circle').attr('cx', x(d.x)).attr('cy', y(d.y)).attr('r', 4.5).style('fill', s.color).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
           lines.push({ color: o.series.length > 1 ? s.color : null, name: s.name, value: (o.tipFmt || ((p) => S.fmtNum(p.y, o.unit)))(d) });
@@ -156,9 +157,10 @@
     const W = Math.max(280, box.clientWidth || 600);
     const rowH = o.rowH || 46, top = 8, bottom = 26;
     const rows = o.rows;
+    for (const r of rows) for (const v of r.values || []) if (/haiku/i.test(v.name || '')) v.open = true;   // second model: hollow
     if (!rows.length) { S.empty(box, o.emptyText || 'No answers yet.'); return; }
     const H = top + rows.length * rowH + bottom;
-    const vals = rows.flatMap((r) => r.values.map((v) => v.v).concat(r.ref != null ? [r.ref] : [])).filter((v) => v != null && !isNaN(v));
+    const vals = rows.flatMap((r) => r.values.map((v) => v.v).concat(r.ref != null ? [r.ref] : [], (r.marks || []).map((m) => m.v))).filter((v) => v != null && !isNaN(v));
     if (!vals.length) { S.empty(box, o.emptyText || 'No answers yet.'); return; }
     let [a, b] = o.domain || d3.extent(vals);
     if (o.zero) { a = Math.min(0, a); b = Math.max(0, b); }
@@ -190,6 +192,12 @@
       if (r.ref != null && !isNaN(r.ref)) {
         g.append('line').attr('x1', x(r.ref)).attr('x2', x(r.ref)).attr('y1', cy - 9).attr('y2', cy + 9).style('stroke', 'var(--color-fg-muted)').attr('stroke-width', 2.5).attr('stroke-linecap', 'round');
       }
+      for (const m of r.marks || []) {
+        if (m.v == null || isNaN(m.v)) continue;
+        if (m.shape === 'tick') g.append('line').attr('x1', x(m.v)).attr('x2', x(m.v)).attr('y1', cy - 9).attr('y2', cy + 9).style('stroke', m.color || 'var(--color-fg-muted)').attr('stroke-width', 2.5).attr('stroke-linecap', 'round');
+        else g.append('path').attr('d', d3.symbol(d3.symbolDiamond, 90)()).attr('transform', `translate(${x(m.v)},${cy})`)
+          .style('fill', m.hollow ? 'var(--color-panel)' : (m.color || 'var(--color-fg)')).style('stroke', m.hollow ? (m.color || 'var(--color-fg)') : 'var(--color-panel)').attr('stroke-width', m.hollow ? 2 : 1.5);
+      }
       g.selectAll('circle').data(vs).join('circle').attr('cx', (v) => x(v.v)).attr('cy', cy).attr('r', 5.5)
         .style('fill', (v) => (v.open ? 'var(--color-panel)' : v.color)).style('stroke', (v) => (v.open ? v.color : 'var(--color-panel)'))
         .attr('stroke-width', (v) => (v.open ? 2 : 1.5));
@@ -199,6 +207,7 @@
         .on('mousemove', (ev) => {
           const lines = r.values.map((v) => ({ color: v.color, name: v.name, value: (o.fmt || ((z) => S.fmtNum(z, o.unit)))(v.v) + (v.n != null ? `  (n=${S.fmtInt(v.n)})` : '') }));
           if (r.ref != null) lines.push({ name: o.refName || 'Reference', value: (o.fmt || ((z) => S.fmtNum(z, o.unit)))(r.ref) });
+          for (const m of r.marks || []) if (m.v != null) lines.push({ name: m.name, value: (o.fmt || ((z) => S.fmtNum(z, o.unit)))(m.v) + (m.note ? '  ' + m.note : '') });
           const sv = svg.node().getBoundingClientRect(), bb = box.getBoundingClientRect();
           const sc = sv.width / W;
           tip.show(r.label, lines, d3.pointer(ev, svg.node())[0] * sc, (top + i * rowH + cy) * sc + (sv.top - bb.top));
@@ -235,7 +244,8 @@
         if (v == null) return;
         const bw = Math.min(32, x1.bandwidth());
         const bx = x1(s.key) + (x1.bandwidth() - bw) / 2;
-        g.append('rect').attr('x', bx).attr('width', bw).attr('y', y(v)).attr('height', Math.max(0, y(0) - y(v))).attr('rx', Math.min(4, bw / 2)).style('fill', s.color);
+        g.append('rect').attr('x', bx).attr('width', bw).attr('y', y(v)).attr('height', Math.max(0, y(0) - y(v))).attr('rx', Math.min(4, bw / 2)).style('fill', s.color)
+          .attr('fill-opacity', /haiku/i.test(s.name || '') ? 0.35 : null).style('stroke', /haiku/i.test(s.name || '') ? s.color : null).attr('stroke-width', /haiku/i.test(s.name || '') ? 1.5 : null);
       });
       g.append('rect').attr('x', 0).attr('y', 0).attr('width', catW).attr('height', H - 40).style('fill', 'transparent')
         .on('mousemove', (ev) => {
@@ -271,7 +281,8 @@
       o.series.forEach((s) => {
         const v = s.values[i] || 0;
         if (!v) return;
-        svg.append('rect').attr('x', bx).attr('width', bw).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).style('fill', s.color);
+        svg.append('rect').attr('x', bx).attr('width', bw).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).style('fill', s.color)
+          .attr('fill-opacity', /haiku/i.test(s.name || '') ? 0.4 : null);
         acc += v;
       });
       svg.append('rect').attr('x', x(d)).attr('width', x.bandwidth()).attr('y', 0).attr('height', H - 28).style('fill', 'transparent')
