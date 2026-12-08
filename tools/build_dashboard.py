@@ -5,8 +5,11 @@
 Each file is a JSON array of plain row objects (one table each). The GitHub job runs this after every survey day,
 and the dashboard's daily refresh uploads the files. Nothing here calls the API or changes the survey data.
 """
+import ast
 import gzip
+import hashlib
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -39,8 +42,16 @@ KEY = ["Q8v2part2", "Q9bv2part2", "Q1apart2", "Q9_binmean", "Q9c_binmean", "Q9ne
        "C1_binmean", "C2part2", "C3part2", "C4_1", "C4_2", "C4_3", "C4_4", "C4_5", "C4_6", "Q3", "Q1", "Q2", "Q28", "Q29"]
 PERSON_ITEMS = ["Q8v2part2", "Q9bv2part2", "Q1apart2", "Q9_binmean", "Q4new", "Q5new", "Q6new", "Q13new",
                 "Q25v2part2", "Q26v2part2", "Q30new", "Q31v2part2", "Q1", "Q2"]
-GROUP_ITEMS = ["Q8v2part2", "Q9bv2part2", "Q1apart2", "Q4new", "Q6new", "Q13new", "Q25v2part2", "Q26v2part2",
-               "Q30new", "Q31v2part2"]
+GROUP_ITEMS = ["Q8v2part2", "Q9bv2part2", "Q1apart2", "Q9_binmean", "Q9c_binmean", "Q9new2_binmean", "Q4new", "Q5new",
+               "Q6new", "Q13new", "Q14new", "Q22new", "Q3", "Q23v2part2", "Q24_binmean", "Q25v2part2", "Q26v2part2",
+               "Q27v2part2", "Q30new", "Q31v2part2", "C1_binmean", "C2part2", "C3part2"]
+# Persona-by-persona view of version E (own web search): which answers to show next to what each persona read.
+PERSONA_ITEMS = ["Q8v2part2", "Q9_binmean", "Q4new", "Q6new", "Q31v2part2", "Q25v2part2", "Q26v2part2"]
+PERSONA_SALT = os.environ.get("SCE_PERSONA_SALT", "sce-lab persona key v1")
+# Ranges of the New York Fed's "distribution of expected inflation" chart (share of people in each range).
+DIST_ITEMS = ["Q9_binmean", "Q9c_binmean", "Q9new2_binmean", "Q8v2part2", "Q9bv2part2", "Q1apart2"]
+DIST_EDGES = [-np.inf, 0, 1, 2, 3, 4, np.inf]
+DIST_NAMES = ["(-Inf, 0)", "[0,1)", "[1,2)", "[2,3)", "[3,4)", "[4, Inf)"]
 REAL_ITEMS = ["Q8v2part2", "Q9bv2part2", "Q1apart2", "Q9_binmean", "Q9c_binmean", "Q4new", "Q5new", "Q6new",
               "Q13new", "Q14new", "Q22new", "Q23v2part2", "Q25v2part2", "Q26v2part2", "Q27v2part2", "Q30new",
               "Q31v2part2", "Q3", "Q1", "Q2", "Q28", "Q29"]
@@ -99,11 +110,20 @@ def labels(qn):
         if q["type"] == "density":
             lab[f"{q['id']}_binmean"] = q["label"].replace("probabilities by range", "density mean")
         if q["type"] == "commodities":
-            for part in str(q.get("items") or "").split("||"):
-                if "=" in part:
-                    k, v = part.split("=", 1)
-                    lab[k.strip()] = "Expected change: " + v.strip().replace("The price of ", "").replace(
-                        "The cost of ", "")
+            items = q.get("items")
+            pairs = []
+            if isinstance(items, str) and items.strip().startswith("["):
+                try:
+                    pairs = list(ast.literal_eval(items))
+                except (ValueError, SyntaxError):
+                    pairs = []
+            elif isinstance(items, (list, tuple)):
+                pairs = list(items)
+            else:
+                pairs = [p.split("=", 1) for p in str(items or "").split("||") if "=" in p]
+            for k, v in pairs:
+                v = str(v).strip().replace("The price of ", "").replace("The cost of ", "")
+                lab[str(k).strip()] = "Expected price change: " + v + " (12 months)"
     return lab
 
 
@@ -179,7 +199,7 @@ def real_answers():
 def news(cfg, waves_keep=2):
     out = []
     for f in sorted((DATA / "logs").glob("*/*.jsonl.gz")):
-        if f.parent.name not in waves_keep:
+        if waves_keep is not None and f.parent.name not in waves_keep:
             continue
         day, arm = f.stem.replace(".jsonl", "").split("_", 1)
         cnt, meta = Counter(), {}
@@ -214,7 +234,7 @@ def queries(cfg, waves_keep):
     out = []
     custom = {a["id"] for a in cfg["arms"] if a.get("web_mode") == "custom"}
     for f in sorted((DATA / "logs").glob("*/*.jsonl.gz")):
-        if f.parent.name not in waves_keep:
+        if waves_keep is not None and f.parent.name not in waves_keep:
             continue
         day, arm = f.stem.replace(".jsonl", "").split("_", 1)
         if arm not in custom:
@@ -239,6 +259,72 @@ def queries(cfg, waves_keep):
                         "share": round(n / n_int, 3) if n_int else None, "interviews_day": n_int,
                         "searches_day": int(sum(cnt.values())), "distinct_day": len(cnt), "fallback_day": n_fb})
     return out
+
+
+def persona_key(userid):
+    """A stable, non-reversible label for a persona (the SCE respondent id itself is never published)."""
+    h = hashlib.sha256(f"{PERSONA_SALT}:{int(userid)}".encode()).hexdigest()
+    return "P-" + h[:6].upper()
+
+
+def persona_news(cfg, lv, people, waves_keep=None):
+    """Version E, persona by persona: the searches each persona wrote and the pages it read, with a few answers.
+
+    Three tables: persona_news (one row per interview), persona_reads (one row per page read) and persona_pages (each
+    page once). Personas carry a pseudonymous key and coarse groups only, never the respondent id."""
+    custom = {a["id"] for a in cfg["arms"] if a.get("web_mode") == "custom"}
+    prof = people.set_index("userid")[["age_group", "gender", "education", "income", "region", "employment", "homeowner"]]
+    ans = {}
+    if len(lv):
+        sub = lv[lv["item"].isin(PERSONA_ITEMS)]
+        for (w, a, u, it), v in sub.groupby(["wave", "arm", "userid", "item"])["value"].first().items():
+            ans[(w, a, int(u), it)] = v
+    arm_of = {"A": "A_noweb_nomemory", "B": "B_web_nomemory"}
+    pages, page_id = [], {}
+    inter, reads = [], []
+    for f in sorted((DATA / "logs").glob("*/*.jsonl.gz")):
+        day, arm = f.stem.replace(".jsonl", "").split("_", 1)
+        if arm not in custom or (waves_keep is not None and f.parent.name not in waves_keep):
+            continue
+        with gzip.open(f, "rt") as fh:
+            for line in fh:
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if rec.get("status") != "complete":
+                    continue
+                u, w = int(rec["userid"]), str(rec.get("wave") or day[:7])
+                key = persona_key(u)
+                qs = [" ".join(q.split())[:150] for q in (rec.get("web_queries") or [])]
+                row = {"persona": key, "wave": w, "date": str(rec.get("run_date") or day), "arm": arm,
+                       "fallback": bool(rec.get("web_queries_fallback")), "searches": len(qs),
+                       "query1": qs[0] if len(qs) > 0 else "", "query2": qs[1] if len(qs) > 1 else "",
+                       "query3": qs[2] if len(qs) > 2 else "", "pages": 0}
+                if u in prof.index:
+                    row.update({k: (None if pd.isna(v) else str(v)) for k, v in prof.loc[u].items()})
+                for it in PERSONA_ITEMS:
+                    row[f"e_{it}"] = r(ans.get((w, arm, u, it)), 2)
+                    for short, a in arm_of.items():
+                        row[f"{short.lower()}_{it}"] = r(ans.get((w, a, u, it)), 2)
+                n = 0
+                for rank, res in enumerate(rec.get("web_results") or [], 1):
+                    url = (res.get("url") or "").split("#")[0]
+                    if not url:
+                        continue
+                    if url not in page_id:
+                        page_id[url] = len(pages)
+                        dom = urlparse(url).netloc.lower().removeprefix("www.")
+                        pages.append({"page": len(pages), "url": url, "domain": dom,
+                                      "title": " ".join((res.get("title") or dom).split())[:200],
+                                      "snippet": " ".join((res.get("content") or "").split())[:220]})
+                    q = " ".join((res.get("query") or "").split())[:150]
+                    reads.append({"persona": key, "wave": w, "rank": rank, "page": page_id[url],
+                                  "query": (qs.index(q) + 1) if q in qs else 0})
+                    n += 1
+                row["pages"] = n
+                inter.append(row)
+    return inter, reads, pages
 
 
 def main():
@@ -361,7 +447,7 @@ def main():
         # month to date (how the monthly number builds up day by day)
         mtd = []
         lvk = lv[lv["item"].isin(KEY)]
-        for w in keep_waves:
+        for w in waves:
             sub = lvk[lvk["wave"] == w]
             for d in sorted(sub["date"].unique()):
                 s = stats(sub[sub["date"] <= d], ["arm"])
@@ -415,7 +501,7 @@ def main():
     # ---------- groups ----------
     grp = []
     if len(lv):
-        lvg = lv[lv["item"].isin(GROUP_ITEMS) & lv["wave"].isin(keep_waves)].merge(people[["userid"] + [d for d, _ in GROUP_DIMS]], on="userid",
+        lvg = lv[lv["item"].isin(GROUP_ITEMS)].merge(people[["userid"] + [d for d, _ in GROUP_DIMS]], on="userid",
                                                      how="left")
         for dim, dname in GROUP_DIMS:
             s = lvg.dropna(subset=[dim]).groupby(["wave", "arm", dim, "item"])["value"].agg(
@@ -425,17 +511,21 @@ def main():
     sizes["groups"] = write("groups", grp)
 
     # ---------- panel composition (aggregate only; no person-level rows leave the repository) ----------
-    month_done = set()
-    if not lg.empty:
-        month_done = set(lg[(lg["status"] == "complete") & (lg["wave"].astype(str) == cur_wave)]["userid"].astype(int))
-    people["interviewed_month"] = people["userid"].isin(month_done)
     panel = []
-    for dim, dname in GROUP_DIMS + [("_STATE", "State")]:
-        g = people.dropna(subset=[dim]).groupby(dim).agg(people=("userid", "count"),
-                                                         interviewed_month=("interviewed_month", "sum")).reset_index()
-        g["share"] = (g["people"] / len(people)).round(4)
-        g["dimension"], g["group"] = dname, g[dim].astype(str)
-        panel += rows(g[["dimension", "group", "people", "share", "interviewed_month"]], 4)
+    panel_waves = sorted(set(lg["wave"].astype(str))) if not lg.empty else []
+    if cur_wave not in panel_waves:
+        panel_waves.append(cur_wave)
+    for w in panel_waves:
+        done_w = set()
+        if not lg.empty:
+            done_w = set(lg[(lg["status"] == "complete") & (lg["wave"].astype(str) == w)]["userid"].astype(int))
+        people["interviewed_month"] = people["userid"].isin(done_w)
+        for dim, dname in GROUP_DIMS + [("_STATE", "State")]:
+            g = people.dropna(subset=[dim]).groupby(dim).agg(people=("userid", "count"),
+                                                             interviewed_month=("interviewed_month", "sum")).reset_index()
+            g["share"] = (g["people"] / len(people)).round(4)
+            g["dimension"], g["group"], g["wave"] = dname, g[dim].astype(str), w
+            panel += rows(g[["wave", "dimension", "group", "people", "share", "interviewed_month"]], 4)
     sizes["panel"] = write("panel", panel)
     plan_now = month_plan(cfg, ids, y, m)
 
@@ -454,10 +544,9 @@ def main():
             s["item"] = it
             rh += rows(s, 3)
         # last real answer vs this month's persona answer: only aggregates (correlation, binned medians)
-        if len(lv) and waves:
-            w = waves[-1]
+        rs = real.sort_values("date")
+        for w in (waves if len(lv) else []):
             llm = lv[(lv["wave"] == w) & lv["item"].isin(PAIR_ITEMS)]
-            rs = real.sort_values("date")
             for it in PAIR_ITEMS:
                 if it not in rs:
                     continue
@@ -505,9 +594,36 @@ def main():
     sizes["quality"] = write("quality", qual)
 
     # ---------- news the web arms read ----------
-    sizes["news"] = write("news", news(cfg, set(keep_waves[-1:]) if keep_waves else set()))
+    sizes["news"] = write("news", news(cfg, None))
 
-    sizes["queries"] = write("queries", queries(cfg, set(keep_waves[-1:]) if keep_waves else set()))
+    sizes["queries"] = write("queries", queries(cfg, None))
+
+    # ---------- version E persona by persona (pseudonymous key, coarse groups only) ----------
+    pn, pr, pp = persona_news(cfg, lv, people, set(waves[-2:]) if waves else None)   # last two months (size)
+    sizes["persona_news"] = write("persona_news", pn)
+    sizes["persona_reads"] = write("persona_reads", pr)
+    sizes["persona_pages"] = write("persona_pages", pp)
+
+    # ---------- share of personas in each range (as the New York Fed's distribution chart) ----------
+    dist = []
+    if len(lv):
+        sub = lv[lv["item"].isin(DIST_ITEMS)].copy()
+        sub["range"] = pd.cut(sub["value"], DIST_EDGES, labels=False, right=False)
+        for (w, a, it), g in sub.groupby(["wave", "arm", "item"]):
+            n = len(g)
+            c = g["range"].value_counts()
+            for i, name in enumerate(DIST_NAMES):
+                dist.append({"wave": w, "arm": a, "item": it, "range": name, "order": i, "people": int(c.get(i, 0)),
+                             "share": round(100 * float(c.get(i, 0)) / n, 2) if n else None, "n": n})
+    sizes["answer_dist"] = write("answer_dist", dist)
+
+    # ---------- the New York Fed's published SCE series (real, all respondents) ----------
+    try:
+        from tools.build_sce_human import build as build_human      # noqa: E402
+    except ImportError:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from build_sce_human import build as build_human           # noqa: E402
+    sizes.update(build_human(quiet=True))
 
     sizes["arms"] = write("arms", [{"arm": a["id"], "name": ARM_NAMES.get(a["id"], a["id"]), "web": bool(a["web"]),
                                     "memory": bool(a["memory"]), "web_mode": a.get("web_mode") or "",
