@@ -18,19 +18,25 @@ def today(cfg):
     return datetime.now(ZoneInfo(cfg.get("timezone") or "UTC")).date()
 
 
-def survey_days(cfg, year, month):
+def survey_days(cfg, year, month, start=None):
+    """The survey days of a month. start: a later first day (an arm that starts mid-month)."""
     first = date(year, month, 1)
     last = date(year, month, calendar.monthrange(year, month)[1])
     lo = max(first, cfg["start_date"]) if cfg.get("start_date") else first
+    if start:
+        lo = max(lo, start)
     hi = min(last, cfg["end_date"]) if cfg.get("end_date") else last
     if hi < lo:
         return []
     return [lo + timedelta(days=i) for i in range((hi - lo).days + 1)]
 
 
-def month_plan(cfg, userids, year, month):
-    """{userid: interview date} for one month: a new random order each month, split evenly over its survey days."""
-    days = survey_days(cfg, year, month)
+def month_plan(cfg, userids, year, month, start=None):
+    """{userid: interview date} for one month: a new random order each month, split evenly over its survey days.
+
+    start: an arm's own first day. In the month it starts, its people are spread over the days from then on; in
+    later months the arm follows the shared plan (same person, same day, as every other arm)."""
+    days = survey_days(cfg, year, month, start)
     if not days:
         return {}
     ids = sorted(int(u) for u in userids)
@@ -38,6 +44,13 @@ def month_plan(cfg, userids, year, month):
     order = rng.permutation(len(ids))
     n, d = len(ids), len(days)
     return {ids[k]: days[(rank * d) // n] for k, rank in enumerate(order)}
+
+
+def arm_plan(cfg, userids, year, month, arm):
+    """month_plan for one arm (its own start_date only matters in the month it falls in)."""
+    s = arm.get("start_date")
+    start = s if s and (s.year, s.month) == (year, month) else None
+    return month_plan(cfg, userids, year, month, start)
 
 
 def wave_of(d):

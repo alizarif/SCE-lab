@@ -48,11 +48,25 @@ def load_config(path=None):
         a["web_mode"] = str(a.get("web_mode") or "generic") if a["web"] else None
         sw = a.get("start_wave")
         a["start_wave"] = (f"{sw:%Y-%m}" if isinstance(sw, date) else str(sw)[:7]) if sw else None
+        a["start_date"] = _as_date(a.get("start_date"))     # first day the arm runs (its first month starts there)
     cfg.setdefault("web", {})
     cfg.setdefault("memory", {})
     cfg.setdefault("prompts", {})
     cfg.setdefault("report", {})
     return cfg
+
+
+# Model settings an arm may set for itself (anything it leaves out comes from the top of config.yaml).
+MODEL_KEYS = ("model", "temperature", "max_tokens", "top_p", "reasoning", "provider")
+
+
+def arm_cfg(cfg, arm):
+    """The settings one arm's interviews use: the shared ones, with the arm's own model settings on top."""
+    return {**cfg, **{k: arm[k] for k in MODEL_KEYS if k in arm}}
+
+
+def arm_model(cfg, arm):
+    return arm.get("model") or cfg["model"]
 
 
 def arms_for(cfg, wave):
