@@ -55,12 +55,17 @@ def main():
 
     if a.command == "schedule":
         y, m = map(int, (a.month or f"{d:%Y-%m}").split("-"))
-        plan = month_plan(cfg, list(load_participants(cfg)), y, m)
+        from sce_survey.schedule import arm_plan
+        ids = list(load_participants(cfg))
+        plan = month_plan(cfg, ids, y, m)
+        arms = arms_for(cfg, f"{y}-{m:02d}")
+        per = Counter()
+        for arm in arms:
+            per.update(arm_plan(cfg, ids, y, m, arm).values())
         c = Counter(plan.values())
-        n_arms = len(arms_for(cfg, f"{y}-{m:02d}"))
-        print(f"{y}-{m:02d}: {len(plan)} people × {n_arms} arms, over {len(c)} days")
-        for day in sorted(c):
-            print(f"  {day}  {c[day]:4d} people  ({c[day] * n_arms} interviews)")
+        print(f"{y}-{m:02d}: {len(plan)} people × {len(arms)} arms, over {len(per)} days")
+        for day in sorted(per):
+            print(f"  {day}  {c.get(day, 0):4d} people  ({per[day]} interviews)")
         return
 
     if a.command == "status":
@@ -72,9 +77,13 @@ def main():
         cur = lg[(lg["wave"] == wave) & (lg["status"] == "complete")]
         due = sum(1 for x in plan.values() if x <= d)
         print(f"{wave} · today {d} · enabled={cfg.get('enabled', True)}")
+        from sce_survey.config import arm_model
+        from sce_survey.schedule import arm_plan
         for arm in arms_for(cfg, wave):
             n = (cur["arm"] == arm["id"]).sum()
-            print(f"  {arm['id']:<20} done {n:5d} · due by today {due:5d} · month total {len(plan):5d}")
+            ap = arm_plan(cfg, list(people), d.year, d.month, arm)
+            due_a = sum(1 for x in ap.values() if x <= d)
+            print(f"  {arm['id']:<28} {arm_model(cfg, arm):<28} done {n:5d} · due by today {due_a:5d} · month total {len(ap):5d}")
         print(f"cost this month ${cur['cost_usd'].sum():.2f} · all months ${lg['cost_usd'].sum():.2f} "
               f"· interviews so far {len(lg)}")
         return

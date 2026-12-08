@@ -5,11 +5,11 @@ from collections import Counter
 
 import pandas as pd
 
-from .config import ROOT, arms_for, log, setup_logging
+from .config import ROOT, arm_cfg, arm_model, arms_for, log, setup_logging
 from .interview import run_interview
 from .llm import LLM, Fatal
 from .questionnaire import Questionnaire
-from .schedule import month_plan, today, wave_of
+from .schedule import arm_plan, month_plan, today, wave_of
 from .store import answer_history, done_keys, ledger, save_interview, thread_history
 
 
@@ -28,7 +28,12 @@ def due_today(cfg, people, run_date, arms=None):
     wave = wave_of(run_date)
     done = done_keys()
     arms = [a for a in (arms or cfg["arms"]) if a in arms_for(cfg, wave)]
-    todo = [(d, a["id"], u) for u, d in plan.items() if d <= run_date for a in arms if (u, a["id"], wave) not in done]
+    todo = []
+    for a in arms:          # an arm that starts mid-month has its own plan that month (from its start_date)
+        if a.get("start_date") and run_date < a["start_date"]:
+            continue
+        ap = arm_plan(cfg, list(people), run_date.year, run_date.month, a)
+        todo += [(d, a["id"], u) for u, d in ap.items() if d <= run_date and (u, a["id"], wave) not in done]
     order = {a["id"]: i for i, a in enumerate(arms)}
     return sorted(todo, key=lambda t: (t[0], t[2], order[t[1]])), plan     # each person's arms together
 
@@ -36,7 +41,8 @@ def due_today(cfg, people, run_date, arms=None):
 def run_daily(cfg, run_date=None, dry_run=False, limit=None, arm_ids=None):
     run_date = run_date or today(cfg)
     setup_logging(run_date)
-    log.info("=== SCE monthly survey · run date %s · model %s%s ===", run_date, cfg["model"], " · DRY RUN" if dry_run else "")
+    models = sorted({arm_model(cfg, a) for a in cfg["arms"]})
+    log.info("=== SCE monthly survey · run date %s · model %s%s ===", run_date, ", ".join(models), " · DRY RUN" if dry_run else "")
     if not cfg.get("enabled", True):
         log.info("enabled: false in config.yaml → nothing to do")
         return 0
@@ -78,32 +84,44 @@ def run_daily(cfg, run_date=None, dry_run=False, limit=None, arm_ids=None):
     arm_by = {a["id"]: a for a in arms}
     rtype = cfg.get("respondent_type", "auto")
 
+    # each arm runs with its own model settings; one API client per distinct setting
+    acfg = {a["id"]: arm_cfg(cfg, a) for a in arms}
+    for a in arms:
+        log.info("arm %-28s model %s", a["id"], acfg[a["id"]]["model"])
+
     async def main():
+        llms, ctxs = {}, {}
         try:
-            llm = LLM(cfg, dry_run=dry_run)
+            for aid, c in acfg.items():
+                key = repr([c.get(k) for k in ("model", "temperature", "max_tokens", "top_p", "reasoning", "provider")])
+                if key not in llms:
+                    llms[key] = LLM(c, dry_run=dry_run)
+                ctxs[aid] = {"cfg": c, "qn": qn, "llm": llms[key], "key": key}
         except Fatal as e:
             log.error("STOPPED: %s", e)
             return 1
-        ctx = {"cfg": cfg, "qn": qn, "llm": llm}
         sem = asyncio.Semaphore(int(cfg.get("concurrency", 8)))
         t0 = time.monotonic()
         budget = float(cfg.get("time_budget_minutes", 300)) * 60
         stats = Counter()
-        fatal = []
+        fatal = {}          # model settings → why its calls stopped; only that model's arms stop, the others go on
 
         async def one(sched, arm_id, uid):
             async with sem:
-                if fatal or time.monotonic() - t0 > budget:
+                if ctxs[arm_id]["key"] in fatal or time.monotonic() - t0 > budget:
                     stats["postponed"] += 1
                     return
                 arm = arm_by[arm_id]
                 before = (uid, arm_id) in seen_before or (arm.get("start_wave") and uid in seen_any)
                 rt = rtype if rtype in ("new", "repeat") else ("repeat" if before else "new")
                 try:
-                    led, rows, rec = await run_interview(ctx, people[uid], arm, sched, run_date, rt,
+                    led, rows, rec = await run_interview(ctxs[arm_id], people[uid], arm, sched, run_date, rt,
                                                          mem.get((uid, arm_id)) if arm["memory"] else None)
                 except Fatal as e:
-                    fatal.append(str(e))
+                    if ctxs[arm_id]["key"] not in fatal:
+                        log.error("STOPPED model %s for today: %s", ctxs[arm_id]["cfg"]["model"], e)
+                    fatal.setdefault(ctxs[arm_id]["key"], f"{ctxs[arm_id]['cfg']['model']}: {e}")
+                    stats["postponed"] += 1
                     return
                 except Exception as e:                  # one broken interview must not stop the day
                     log.exception("interview %s %s failed: %s", arm_id, uid, e)
@@ -119,11 +137,12 @@ def run_daily(cfg, run_date=None, dry_run=False, limit=None, arm_ids=None):
         try:
             await asyncio.gather(*(one(*t) for t in todo))
         finally:
-            await llm.close()
+            for llm in llms.values():
+                await llm.close()
         if stats["done"]:
             (ROOT / ".did_work").write_text(str(stats["done"]))    # tells the GitHub job to update the report
-        if fatal:
-            log.error("STOPPED: %s", fatal[0])
+        for why in fatal.values():
+            log.error("STOPPED: %s (its interviews are postponed to the next run)", why)
         log.info("finished: %d interviews done, %d failed, %d postponed to the next run · %d question errors · "
                  "cost $%.4f · %.1f min", stats["done"], stats["failed"], stats["postponed"], stats["errors"],
                  stats["cost"], (time.monotonic() - t0) / 60)

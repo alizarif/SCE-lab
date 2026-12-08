@@ -25,7 +25,7 @@ reask: true                   # like the SCE web form, ask once more (with the S
 density_reask: true           #   or when probabilities do not add up to 100 ("Your total adds up to XX" + E3)
 
 # ── the model (OpenRouter) ──────────────────────────────────────────────
-model: openai/gpt-6-luna      # any OpenRouter model id
+model: openai/gpt-6-luna      # any OpenRouter model id (the default; an arm can set its own, see arms)
 temperature: null             # null = not sent (gpt-6-luna does not take a temperature)
 max_tokens: 3000              # room for the model's thinking + one answer
 top_p: null                   # null = not sent
@@ -58,6 +58,31 @@ arms:
     web_mode: custom          # the persona decides what to search for (see web.custom below)
     memory: false
     start_wave: 2026-12
+
+  # Second model, from December 2026: the same survey answered by Claude Haiku 5.5, in the arms without memory.
+  # An arm can set its own model settings (model, temperature, max_tokens, top_p, reasoning, provider); anything
+  # it leaves out comes from "the model" section above. start_date: in its first month the arm spreads all
+  # participants over the days from start_date to the month's end; from the next month on it follows the shared
+  # plan (each person answers every arm, both models, on the same day).
+  - id: A_noweb_nomemory_haiku
+    model: anthropic/claude-haiku-5.5
+    web: false
+    memory: false
+    start_wave: 2026-12
+    start_date: 2026-12-09
+  - id: B_web_nomemory_haiku
+    model: anthropic/claude-haiku-5.5
+    web: true
+    memory: false
+    start_wave: 2026-12
+    start_date: 2026-12-09
+  - id: E_customweb_nomemory_haiku
+    model: anthropic/claude-haiku-5.5
+    web: true
+    web_mode: custom
+    memory: false
+    start_wave: 2026-12
+    start_date: 2026-12-09
 
 # ── web search (arms with web: true) ────────────────────────────────────
 web:
