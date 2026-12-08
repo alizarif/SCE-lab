@@ -22,10 +22,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from sce_survey.config import DATA, arms_for, load_config            # noqa: E402
+from sce_survey.config import DATA, arm_model, arms_for, load_config            # noqa: E402
 from sce_survey.questionnaire import Questionnaire          # noqa: E402
 from sce_survey.report import long_values                   # noqa: E402
-from sce_survey.schedule import month_plan, survey_days, today, wave_of   # noqa: E402
+from sce_survey.schedule import arm_plan, month_plan, survey_days, today, wave_of   # noqa: E402
 from sce_survey.store import ledger, responses              # noqa: E402
 
 OUT = ROOT / "dashboard" / "data"
@@ -33,7 +33,9 @@ SAMPLE_GLOB = "sample/sample_all_interviews_*.csv"
 
 ARM_NAMES = {"A_noweb_nomemory": "A · no web, no memory", "B_web_nomemory": "B · web, no memory",
              "C_noweb_memory": "C · no web, memory", "D_web_memory": "D · web, memory",
-             "E_customweb_nomemory": "E · own web search, no memory"}
+             "E_customweb_nomemory": "E · own web search, no memory",
+             "A_noweb_nomemory_haiku": "A · Haiku · no web, no memory", "B_web_nomemory_haiku": "B · Haiku · web, no memory",
+             "E_customweb_nomemory_haiku": "E · Haiku · own web search, no memory"}
 
 # Items the dashboard follows day by day, per person and against the real SCE answers.
 KEY = ["Q8v2part2", "Q9bv2part2", "Q1apart2", "Q9_binmean", "Q9c_binmean", "Q9new2_binmean",
@@ -279,7 +281,10 @@ def persona_news(cfg, lv, people, waves_keep=None):
         sub = lv[lv["item"].isin(PERSONA_ITEMS)]
         for (w, a, u, it), v in sub.groupby(["wave", "arm", "userid", "item"])["value"].first().items():
             ans[(w, a, int(u), it)] = v
-    arm_of = {"A": "A_noweb_nomemory", "B": "B_web_nomemory"}
+    def arm_of(arm, short):
+        """The same model's A or B arm, to set an E persona's answers beside (E_customweb_nomemory_haiku → A_..._haiku)."""
+        suffix = arm[len("E_customweb_nomemory"):] if arm.startswith("E_customweb_nomemory") else ""
+        return {"A": "A_noweb_nomemory", "B": "B_web_nomemory"}[short] + suffix
     pages, page_id = [], {}
     inter, reads = [], []
     for f in sorted((DATA / "logs").glob("*/*.jsonl.gz")):
@@ -305,8 +310,8 @@ def persona_news(cfg, lv, people, waves_keep=None):
                     row.update({k: (None if pd.isna(v) else str(v)) for k, v in prof.loc[u].items()})
                 for it in PERSONA_ITEMS:
                     row[f"e_{it}"] = r(ans.get((w, arm, u, it)), 2)
-                    for short, a in arm_of.items():
-                        row[f"{short.lower()}_{it}"] = r(ans.get((w, a, u, it)), 2)
+                    for short in ("A", "B"):
+                        row[f"{short.lower()}_{it}"] = r(ans.get((w, arm_of(arm, short), u, it)), 2)
                 n = 0
                 for rank, res in enumerate(rec.get("web_results") or [], 1):
                     url = (res.get("url") or "").split("#")[0]
@@ -319,7 +324,7 @@ def persona_news(cfg, lv, people, waves_keep=None):
                                       "title": " ".join((res.get("title") or dom).split())[:200],
                                       "snippet": " ".join((res.get("content") or "").split())[:220]})
                     q = " ".join((res.get("query") or "").split())[:150]
-                    reads.append({"persona": key, "wave": w, "rank": rank, "page": page_id[url],
+                    reads.append({"persona": key, "wave": w, "arm": arm, "rank": rank, "page": page_id[url],
                                   "query": (qs.index(q) + 1) if q in qs else 0})
                     n += 1
                 row["pages"] = n
@@ -398,17 +403,18 @@ def main():
         plan = month_plan(cfg, ids, yy, mm)
         w = f"{yy:04d}-{mm:02d}"
         per = Counter(plan.values())
-        n_arms = len(arms_for(cfg, w))
-        did = Counter(plan[u] for u in plan if (u, w) in done)
+        planned = Counter()          # interviews planned per day, over every arm's own plan
+        for a in arms_for(cfg, w):
+            planned.update(arm_plan(cfg, ids, yy, mm, a).values())
         if not lg.empty:
             per_arm_done = lg[(lg["wave"].astype(str) == w) & (lg["status"] == "complete")].groupby("scheduled_date").size()
         else:
             per_arm_done = pd.Series(dtype=int)
         for d in survey_days(cfg, yy, mm):
             sched.append({"date": d.isoformat(), "wave": w, "people": per.get(d, 0),
-                          "interviews_planned": per.get(d, 0) * n_arms,
+                          "interviews_planned": planned.get(d, 0),
                           "interviews_done": int(per_arm_done.get(d.isoformat(), 0)),
-                          "status": "done" if per_arm_done.get(d.isoformat(), 0) >= per.get(d, 0) * n_arms > 0
+                          "status": "done" if per_arm_done.get(d.isoformat(), 0) >= planned.get(d, 0) > 0
                           else ("due" if d <= run_day else "upcoming")})
     sizes["schedule"] = write("schedule", sched)
 
@@ -417,7 +423,8 @@ def main():
     last_run = lg["run_date"].max() if not lg.empty else None
     last = lg[lg["run_date"] == last_run] if last_run else lg
     status = [{
-        "generated_utc": now, "today": run_day.isoformat(), "wave": cur_wave, "model": cfg["model"],
+        "generated_utc": now, "today": run_day.isoformat(), "wave": cur_wave,
+        "model": ", ".join(dict.fromkeys(arm_model(cfg, a) for a in cfg["arms"])),
         "participants": len(people), "arms": len(arms_for(cfg, cur_wave)),
         "interviews_total": int(len(lg)), "people_total": int(lg["userid"].nunique()) if not lg.empty else 0,
         "cost_total": round(float(lg["cost_usd"].fillna(0).sum()), 2) if not lg.empty else 0.0,
@@ -627,7 +634,9 @@ def main():
 
     sizes["arms"] = write("arms", [{"arm": a["id"], "name": ARM_NAMES.get(a["id"], a["id"]), "web": bool(a["web"]),
                                     "memory": bool(a["memory"]), "web_mode": a.get("web_mode") or "",
-                                    "start_wave": a.get("start_wave") or ""} for a in cfg["arms"]])
+                                    "start_wave": a.get("start_wave") or "", "model": arm_model(cfg, a),
+                                    "start_date": a["start_date"].isoformat() if a.get("start_date") else ""}
+                                   for a in cfg["arms"]])
     total = sum(sizes.values())
     for k, v in sorted(sizes.items()):
         print(f"{k:18s} {v / 1024:9.1f} KB")

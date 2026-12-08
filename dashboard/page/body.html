@@ -1,0 +1,452 @@
+
+<div class="sce">
+<header class="sce-head" id="top">
+<div class="sce-eyebrow">Survey of Consumer Expectations · answered by LLM personas of 1,200 real SCE respondents · compared with the real SCE</div>
+<h1 class="sce-title">SCE Lab Live</h1>
+<p class="sce-take" id="takeaway">
+In <b data-take="month" class="dash-skeleton">—</b>, the personas' median one-year inflation expectation is
+<b data-take="a">—</b> without web search (version A, <span data-take="n">—</span> personas) and <b data-take="b">—</b> when they read the day's news (B).
+Real SCE respondents said <b data-take="h">—</b> in <span data-take="hm">—</span>.
+</p>
+<div class="sce-meta">
+<span>Data as of <span data-source="status" data-field="generated_utc" data-row="0">—</span></span>
+<span>Model <span data-source="status" data-field="model" data-row="0">—</span></span>
+<span>Started <span data-source="status" data-field="start_date" data-row="0">—</span></span>
+<span>Updates every day after the morning run</span>
+</div>
+</header>
+
+<div class="sce-bar-g" id="month-bar">
+<label class="sce-field">AI survey month (all pages)<select id="g-wave" class="dash-select" aria-label="AI survey month"></select></label>
+<span class="sce-note" id="g-human" data-source="sce_human">—</span>
+</div>
+
+<details class="sce-help" id="help">
+<summary>How to read this dashboard</summary>
+<div class="sce-help-body">
+<p><b>What is compared.</b> Every month a language model answers the New York Fed's Survey of Consumer Expectations (SCE) while playing 1,200 real SCE respondents (“personas”). Their answers are set beside two real benchmarks:</p>
+<ul>
+<li><span class="sce-key"><i class="sce-sw sce-sw-diamond" style="background:var(--color-fg)"></i><b>Real SCE</b></span>: the New York Fed's published monthly results for all respondents (black diamonds, black lines). A month of the AI survey is compared with the same month of the real SCE; until that month is published (about the second week of the next month), the latest published month stands in, and the page says so.</li>
+<li><span class="sce-key"><i class="sce-sw sce-sw-tick" style="background:var(--color-fg-muted)"></i><b>Same people</b></span>: the answers the 1,200 people themselves gave in the real SCE between 2016 and 2025 (grey ticks and lines).</li>
+</ul>
+<p><b>Versions of the AI survey</b> (colored dots and lines): <b>A</b> answers with no outside information; <b>B</b> first reads the top 10 web results for that day's U.S. economic news; <b>C</b> sees a summary of its own earlier answers; <b>D</b> has both; <b>E</b> writes its own web searches about its own life and reads those results. The same people answer every version on the same day, so differences between versions are not due to who was asked. Most versions are answered by OpenAI's GPT-6 Luna; from December 9, 2026, Anthropic's Claude Haiku 5.5 also answers A, B and E (shown as <b>A·H</b>, <b>B·H</b>, <b>E·H</b>: same color as the GPT version, drawn hollow or dashed). In December, Haiku's 1,200 interviews are spread over Dec 9–31; from January both models interview each person on the same day.</p>
+<p><b>Two kinds of forecast.</b> “Single number”: the person's point forecast (“I expect inflation to be 3%”). “From probability ranges”: the person splits 100 points across ten ranges (for example 2–4%); the personas' figure is the average of the ranges' midpoints, weighted by the points. The New York Fed's headline inflation figure is of this second kind, but it fits a smooth curve to each person's ranges, so the two are close but not identical.</p>
+<p><b>Statistics.</b> Forecasts use the median (half of people expect more, half less); probabilities (“percent chance that…”) use the mean. Differences are in percentage points (pp). “3 years ahead” and “5 years ahead” mean the 12-month periods starting 2 and 4 years from now, as in the SCE.</p>
+<p><b>The month picker</b> above switches every page to another month of the AI survey. The month in progress only has the people interviewed so far (about 40 a day).</p>
+</div>
+</details>
+
+<nav class="sce-tabs" role="tablist" aria-label="Dashboard pages">
+<button class="sce-tab" role="tab" id="tab-overview" data-page="overview" aria-selected="true">Overview</button>
+<button class="sce-tab" role="tab" id="tab-human" data-page="human" aria-selected="false">AI vs real SCE</button>
+<button class="sce-tab" role="tab" id="tab-trends" data-page="trends" aria-selected="false">Daily trends</button>
+<button class="sce-tab" role="tab" id="tab-arms" data-page="arms" aria-selected="false">Web &amp; memory</button>
+<button class="sce-tab" role="tab" id="tab-dist" data-page="dist" aria-selected="false">Distributions</button>
+<button class="sce-tab" role="tab" id="tab-groups" data-page="groups" aria-selected="false">Groups</button>
+<button class="sce-tab" role="tab" id="tab-real" data-page="real" aria-selected="false">Same people</button>
+<button class="sce-tab" role="tab" id="tab-personas" data-page="personas" aria-selected="false">Persona news (E)</button>
+<button class="sce-tab" role="tab" id="tab-news" data-page="news" aria-selected="false">News</button>
+<button class="sce-tab" role="tab" id="tab-people" data-page="people" aria-selected="false">Panel</button>
+<button class="sce-tab" role="tab" id="tab-ops" data-page="ops" aria-selected="false">Runs &amp; quality</button>
+<button class="sce-tab" role="tab" id="tab-method" data-page="method" aria-selected="false">Method</button>
+</nav>
+
+<main>
+<section class="sce-page" id="overview" role="tabpanel" aria-labelledby="tab-overview"></section>
+<section class="sce-page" id="human" role="tabpanel" aria-labelledby="tab-human" hidden></section>
+<section class="sce-page" id="trends" role="tabpanel" aria-labelledby="tab-trends" hidden></section>
+<section class="sce-page" id="arms" role="tabpanel" aria-labelledby="tab-arms" hidden></section>
+<section class="sce-page" id="dist" role="tabpanel" aria-labelledby="tab-dist" hidden></section>
+<section class="sce-page" id="groups" role="tabpanel" aria-labelledby="tab-groups" hidden></section>
+<section class="sce-page" id="real" role="tabpanel" aria-labelledby="tab-real" hidden></section>
+<section class="sce-page" id="personas" role="tabpanel" aria-labelledby="tab-personas" hidden></section>
+<section class="sce-page" id="news" role="tabpanel" aria-labelledby="tab-news" hidden></section>
+<section class="sce-page" id="people" role="tabpanel" aria-labelledby="tab-people" hidden></section>
+<section class="sce-page" id="ops" role="tabpanel" aria-labelledby="tab-ops" hidden></section>
+<section class="sce-page" id="method" role="tabpanel" aria-labelledby="tab-method" hidden></section>
+</main>
+<p class="sce-foot" id="foot">Real SCE figures: Survey of Consumer Expectations, © 2013–2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at www.newyorkfed.org and may be used subject to license terms posted there. FRBNY disclaims any responsibility or legal liability for this analysis and interpretation of Survey of Consumer Expectations data.</p>
+</div>
+
+<!-- ============ Overview ============ -->
+<template id="tpl-overview">
+<div class="sce-tiles" id="ov-tiles" data-source="month_totals">
+<div class="sce-tile" id="tile-month">
+<div class="sce-tile-label" id="ov-l-int">Interviews this month</div>
+<div class="sce-big" id="ov-int">—</div>
+<div class="sce-bar"><i id="ov-prog"></i></div>
+<div class="sce-sub" id="ov-int-sub">—</div>
+</div>
+<div class="sce-tile" id="tile-people">
+<div class="sce-tile-label">People interviewed</div>
+<div class="sce-big" id="ov-people">—</div>
+<div class="sce-sub">of <span data-source="status" data-field="participants" data-row="0">—</span> in the panel</div>
+</div>
+<div class="sce-tile" id="tile-gap">
+<div class="sce-tile-label">Closest version to the real SCE</div>
+<div class="sce-big" id="ov-best">—</div>
+<div class="sce-sub" id="ov-best-sub">median distance over the compared questions</div>
+</div>
+<div class="sce-tile" id="tile-cost">
+<div class="sce-tile-label">API spend in the month</div>
+<div class="sce-big" id="ov-cost">—</div>
+<div class="sce-sub"><span data-source="status" data-field="cost_total" data-row="0">—</span> since the start · <span id="ov-days">—</span> survey days</div>
+</div>
+</div>
+
+<div class="sce-section" id="ov-headlines">
+<h2 class="sce-h2">The month at a glance: personas against the real SCE</h2>
+<p class="sce-lede">Each row is one question. Colored dots: the personas this month, by version. Black diamond: the real SCE (all respondents, New York Fed) in the same month, or its latest published month. Grey tick: the same 1,200 people's own real answers in their latest year in the panel. Click a row to open it on the “AI vs real SCE” page.</p>
+<div class="sce-legend" id="ov-legend2"></div>
+<div class="sce-grid-wide">
+<div class="sce-card" id="ov-strip-card">
+<h3>Forecasts: expected change, in percent</h3>
+<div class="sce-chart sce-tall" id="ov-strip" data-source="stats_monthly sce_human real_history questions arms"></div>
+</div>
+<div class="sce-card" id="ov-strip2-card">
+<h3>Probabilities: chance of an event, in percent</h3>
+<div class="sce-chart sce-tall" id="ov-strip2" data-source="stats_monthly sce_human real_history questions arms"></div>
+</div>
+</div>
+</div>
+
+<div class="sce-grid-wide">
+<div class="sce-card" id="ov-infl-card">
+<h3>One-year inflation expectation, building up over the month</h3>
+<p class="sce-note">Median density forecast of inflation over the next 12 months (bin midpoints), over everyone interviewed so far in the month, by version. Dashed line: the real SCE's median one-year expectation.</p>
+<div class="sce-legend" id="ov-legend"></div>
+<div class="sce-chart" id="ov-infl" data-source="stats_mtd sce_human arms"></div>
+</div>
+<div class="sce-card" id="ov-cal-card">
+<h3>Interview calendar</h3>
+<p class="sce-note">Each person gets one random day a month and answers every version that day. Green: done. Amber: due but not done yet.</p>
+<div id="ov-cal" data-source="schedule"></div>
+</div>
+</div>
+</template>
+
+<!-- ============ AI vs real SCE ============ -->
+<template id="tpl-human">
+<p class="sce-lede">The New York Fed publishes the real SCE's monthly results (about 1,300 respondents a month, weighted to the U.S. population). Here the personas' answers are set beside them, question by question. Each new month of real data is added when it is published, usually in the second week of the following month.</p>
+<div class="sce-card" id="hv-score-card">
+<h3 id="hv-score-title">Scorecard for the month</h3>
+<p class="sce-note" id="hv-score-note">Each persona version's figure minus the real SCE's, in the real SCE's own statistic (median for forecasts, mean for probabilities). Green: within 1 point; amber: within 3; red: further. Click a row to chart it.</p>
+<div class="sce-tablebox sce-free"><table class="sce-table" id="hv-score" data-source="ai_vs_human"><thead></thead><tbody></tbody></table></div>
+</div>
+<div class="sce-card" id="hv-chart-card">
+<div class="sce-controls">
+<label class="sce-field">Question<select id="hv-item" class="dash-select"></select></label>
+<label class="sce-field">Statistic<select id="hv-stat" class="dash-select"></select></label>
+<div class="sce-field">Period<div class="sce-seg" id="hv-range"><button type="button" data-v="12">1 year</button><button type="button" data-v="36">3 years</button><button type="button" data-v="120">10 years</button><button type="button" data-v="all">Since 2013</button></div></div>
+<div class="sce-field">Versions<div class="sce-chips" id="hv-arms"></div></div>
+</div>
+<h3 id="hv-title">—</h3>
+<p class="sce-note" id="hv-text"></p>
+<div class="sce-legend" id="hv-legend"></div>
+<div class="sce-chart sce-tall" id="hv-chart" data-source="sce_human stats_monthly arms"></div>
+<p class="sce-note" id="hv-foot">Black line: the real SCE each month; shaded band: its 25th to 75th percentile where published. Dots: the personas' figure for each AI survey month, by version, with their own 25th–75th percentile as a bar.</p>
+</div>
+<div class="sce-card" id="hv-gap-card">
+<h3>Gap to the real SCE, month by month</h3>
+<p class="sce-note">Persona figure minus the real SCE figure for the same question, for every AI month (compared with the same month of the real SCE, or its latest published month while that is not out).</p>
+<div class="sce-chart" id="hv-gap" data-source="ai_vs_human"></div>
+</div>
+</template>
+
+<!-- ============ Trends ============ -->
+<template id="tpl-trends">
+<div class="sce-controls">
+<label class="sce-field">Question<select id="tr-item" class="dash-select"></select></label>
+<div class="sce-field">Statistic<div class="sce-seg" id="tr-stat"><button type="button" data-v="median">Median</button><button type="button" data-v="mean">Mean</button></div></div>
+<div class="sce-field">View<div class="sce-seg" id="tr-view"><button type="button" data-v="day">Each day</button><button type="button" data-v="mtd">Month to date</button></div></div>
+<div class="sce-field">Days<div class="sce-seg" id="tr-period"><button type="button" data-v="month">Chosen month</button><button type="button" data-v="all">All months</button></div></div>
+<div class="sce-field">Versions<div class="sce-chips" id="tr-arms"></div></div>
+</div>
+<div class="sce-card" id="tr-card">
+<h3 id="tr-title">—</h3>
+<p class="sce-note" id="tr-text"></p>
+<div class="sce-chart sce-tall" id="tr-chart" data-source="stats_daily stats_mtd sce_human arms"></div>
+<p class="sce-note" id="tr-foot">Lines: the chosen statistic. Shaded band: middle half of answers (25th to 75th percentile). Dashed lines: the real SCE for that month. Each day has a different random group of about 1/30 of the panel, so day-to-day moves are noisy; the month-to-date view is the month's running estimate.</p>
+</div>
+<div class="sce-card">
+<h3>Monthly summary for this question</h3>
+<div class="sce-tablebox sce-free"><table class="sce-table" id="tr-table" data-source="stats_monthly"><thead></thead><tbody></tbody></table></div>
+</div>
+</template>
+
+<!-- ============ Web & memory ============ -->
+<template id="tpl-arms">
+<p class="sce-lede">The survey runs in a 2×2 design plus one more version. <b>Web</b>: before the survey, the persona reads the top 10 web search results for today's U.S. economic news. <b>Memory</b>: the persona sees its own answers from earlier months. <b>Own web search</b> (version E, from December 2026): the persona first writes its own searches, about what matters in its own life, and reads the top 10 results of those instead. Every person answers every version on the same day, so the differences below compare the same people.</p>
+<div class="sce-grid-wide">
+<div class="sce-card" id="ar-web-card">
+<h3>Effect of reading today's news</h3>
+<p class="sce-note">Difference in the month's headline statistic, web minus no web, in percentage points. Filled dot: without memory (B − A). Open dot: with memory (D − C). Green ring: Claude Haiku, without memory (B·H − A·H).</p>
+<div class="sce-chart sce-tall" id="ar-web" data-source="effects"></div>
+</div>
+<div class="sce-card" id="ar-mem-card">
+<h3>Effect of remembering earlier answers</h3>
+<p class="sce-note">Memory minus no memory. Filled dot: without web (C − A). Open dot: with web (D − B). Memory only starts to matter from the second month, when there are earlier answers to remember.</p>
+<div class="sce-chart sce-tall" id="ar-mem" data-source="effects"></div>
+</div>
+</div>
+<div class="sce-grid-wide">
+<div class="sce-card" id="ar-own-card">
+<h3>Effect of choosing your own searches</h3>
+<p class="sce-note">Own searches minus the common news search, both without memory (E − B), in percentage points. Same engine and the same 10 results per interview; only who decides what to search for differs. Ring: the same for Claude Haiku (E·H − B·H).</p>
+<div class="sce-chart sce-tall" id="ar-own" data-source="effects"></div>
+</div>
+<div class="sce-card" id="ar-real-card">
+<h3>Which version moves toward the real SCE?</h3>
+<p class="sce-note">Distance to the real SCE (absolute gap, in points) for each version, question by question. Smaller is closer. Black diamond: the closest version.</p>
+<div class="sce-legend" id="ar-real-legend"></div>
+<div class="sce-chart sce-tall" id="ar-real" data-source="ai_vs_human"></div>
+</div>
+</div>
+<div class="sce-card" id="ar-model-card">
+<h3>Claude Haiku minus GPT</h3>
+<p class="sce-note">The second model (Claude Haiku 5.5, from December 9, 2026) answers the versions without memory. Same people, same questions, same search results setup: Haiku's figure minus GPT's, in percentage points, for no web (A), the common news search (B) and own searches (E).</p>
+<div class="sce-chart sce-tall" id="ar-model" data-source="effects"></div>
+</div>
+<div class="sce-card" id="ar-matrix-card">
+<div class="sce-controls"><label class="sce-field">Question<select id="ar-item" class="dash-select"></select></label></div>
+<div class="sce-matrix" id="ar-matrix"></div>
+<p class="sce-note" id="ar-matrix-note"></p>
+</div>
+</template>
+
+<!-- ============ Distributions ============ -->
+<template id="tpl-dist">
+<div class="sce-card" id="di-out-card">
+<div class="sce-controls">
+<label class="sce-field">Horizon<select id="di-h" class="dash-select"><option value="Q9">Next 12 months</option><option value="Q9c">12 months starting 2 years ahead (3-year)</option><option value="Q9new2">12 months starting 4 years ahead (5-year)</option></select></label>
+</div>
+<h3 id="di-out-title">Probability of different inflation outcomes</h3>
+<p class="sce-note">Average probability people give to inflation below 0%, 0–2%, 2–4% and above 4%, as the New York Fed reports it. Personas: their ten ranges added up into the same four (≥4% is the top three ranges, below 0% the bottom five).</p>
+<div class="sce-legend" id="di-out-legend"></div>
+<div class="sce-chart" id="di-out" data-source="density sce_human arms"></div>
+</div>
+<div class="sce-card" id="di-pp-card">
+<div class="sce-controls">
+<label class="sce-field">Expectation<select id="di-pp" class="dash-select"><option value="Q9_binmean">Inflation, next 12 months (density)</option><option value="Q9c_binmean">Inflation, 3-year (density)</option><option value="Q9new2_binmean">Inflation, 5-year (density)</option><option value="Q8v2part2">Inflation, next 12 months (point forecast)</option><option value="Q9bv2part2">Inflation, 3-year (point forecast)</option><option value="Q1apart2">Inflation, 5-year (point forecast)</option></select></label>
+</div>
+<h3>How expectations are spread across people</h3>
+<p class="sce-note">Share of people whose expected inflation falls in each range. Real SCE: the New York Fed's distribution of each respondent's expected inflation (from the fitted density). Personas: each one's density mean (or point forecast), so the two are close but not identical measures.</p>
+<div class="sce-legend" id="di-pp-legend"></div>
+<div class="sce-chart" id="di-ppl" data-source="answer_dist sce_human arms"></div>
+</div>
+<div class="sce-card" id="di-den-card">
+<div class="sce-controls">
+<label class="sce-field">Probability question<select id="di-q" class="dash-select"></select></label>
+</div>
+<h3 id="di-title">—</h3>
+<p class="sce-note">Respondents split 100 points across ten ranges. Bars show the average points given to each range, by version (the New York Fed does not publish these ten ranges).</p>
+<div class="sce-legend" id="di-legend"></div>
+<div class="sce-chart sce-tall" id="di-den" data-source="density arms"></div>
+</div>
+<div class="sce-card" id="di-ch-card">
+<div class="sce-controls"><label class="sce-field">Multiple-choice question<select id="di-c" class="dash-select"></select></label></div>
+<h3 id="di-ctitle">—</h3>
+<p class="sce-note">Share of answers in each category, by version. Black diamond: the real SCE's share, where the New York Fed publishes it (household finances and credit access). For “select all that apply” questions the shares can add up to more than 100%.</p>
+<div class="sce-legend" id="di-ch-legend"></div>
+<div class="sce-chart" id="di-ch" data-source="choices sce_human arms"></div>
+</div>
+</template>
+
+<!-- ============ Groups ============ -->
+<template id="tpl-groups">
+<div class="sce-controls">
+<label class="sce-field">Question<select id="gr-item" class="dash-select"></select></label>
+<label class="sce-field">Split by<select id="gr-dim" class="dash-select"></select></label>
+<div class="sce-field">Statistic<div class="sce-seg" id="gr-stat"><button type="button" data-v="median">Median</button><button type="button" data-v="mean">Mean</button></div></div>
+</div>
+<div class="sce-card">
+<h3 id="gr-title">—</h3>
+<p class="sce-note" id="gr-note">Groups come from each person's own answers in their first real SCE interview (so age is their age then), unweighted. Black diamond: the real SCE for the same group, where the New York Fed publishes it (age, education, income, numeracy and region), weighted and for that month's respondents. First row: everyone. Hover a dot for the number of answers behind it.</p>
+<div class="sce-legend" id="gr-legend"></div>
+<div class="sce-chart sce-tall" id="gr-chart" data-source="groups stats_monthly sce_human arms"></div>
+</div>
+<div class="sce-card" id="gr-gap-card">
+<h3 id="gr-gap-title">Gap to the real SCE by group</h3>
+<p class="sce-note">Persona figure minus the real SCE figure for the same group, by version. Read across a row to see whether the personas get the differences between groups right, not just the level.</p>
+<div class="sce-tablebox sce-free"><table class="sce-table" id="gr-gap"><thead></thead><tbody></tbody></table></div>
+</div>
+</template>
+
+<!-- ============ Same people ============ -->
+<template id="tpl-real">
+<p class="sce-lede">Every persona is built from a real SCE respondent who took part between 2016 and 2025. Here the personas' answers are set next to the answers the same people gave in the real survey, and next to the whole real SCE.</p>
+<div class="sce-controls"><label class="sce-field">Question<select id="re-item" class="dash-select"></select></label></div>
+<div class="sce-card" id="re-hist-card">
+<h3 id="re-title">—</h3>
+<p class="sce-note">Grey line and band: the real answers of the 1,200 people, by calendar year (statistic, 25th–75th percentile). Black dashed line: the whole real SCE, average of its monthly figures in each year. Dots on the right: the personas in the chosen month, by version.</p>
+<div class="sce-legend" id="re-legend"></div>
+<div class="sce-chart sce-tall" id="re-hist" data-source="real_history sce_human stats_monthly arms"></div>
+</div>
+<div class="sce-split">
+<div class="sce-card" id="re-bins-card">
+<h3>Persona answers, grouped by the person's last real answer</h3>
+<p class="sce-note">People interviewed in the month, grouped by what they answered in their last real SCE interview (which may be years ago). Grey tick: the group's real median. Dots: the personas' median, by version. Groups with fewer than 5 people are left out.</p>
+<div class="sce-legend" id="re-legend2"></div>
+<div class="sce-chart sce-tall" id="re-bins" data-source="pair_bins arms"></div>
+</div>
+<div class="sce-card" id="re-fit-card">
+<h3>How closely personas track their person</h3>
+<p class="sce-note">Correlation across people between the persona's answer and the person's last real answer. Gap: median of persona minus real, per person.</p>
+<div class="sce-tablebox sce-free"><table class="sce-table" id="re-fit" data-source="pair_fit"><thead></thead><tbody></tbody></table></div>
+</div>
+</div>
+</template>
+
+<!-- ============ Persona news (E) ============ -->
+<template id="tpl-personas">
+<p class="sce-lede">Version E: before the survey each persona writes 1 to 3 web searches about its own life, and reads the 10 results (split across its searches). Pick a persona to see exactly what it searched for, every page it read, and how its answers compare with the same person in version A (no web) and B (the common news search) on the same day. Personas are shown by a code and broad groups only.</p>
+<div class="sce-controls" id="pn-controls">
+<label class="sce-field">Model<select id="pn-arm" class="dash-select"></select></label>
+<label class="sce-field">Day<select id="pn-day" class="dash-select"></select></label>
+<label class="sce-field">Find in searches or pages<input id="pn-find" class="sce-search" type="search" placeholder="e.g. rent, gas, Social Security" aria-label="Find in searches or pages"></label>
+<label class="sce-field">Age<select id="pn-age" class="dash-select"></select></label>
+<label class="sce-field">Income<select id="pn-inc" class="dash-select"></select></label>
+<label class="sce-field">Region<select id="pn-reg" class="dash-select"></select></label>
+<label class="sce-field">Work<select id="pn-emp" class="dash-select"></select></label>
+<label class="sce-field">Sort<select id="pn-sort" class="dash-select"><option value="date">Newest first</option><option value="shift">Largest change vs A (1-year inflation)</option><option value="infl">Highest E inflation forecast</option><option value="code">Persona code</option></select></label>
+</div>
+<p class="sce-note" id="pn-summary" data-source="persona_news">—</p>
+<div class="sce-pn">
+<div class="sce-card">
+<h3>Personas</h3>
+<div class="sce-tablebox sce-pn-list"><table class="sce-table" id="pn-list" data-source="persona_news" data-row-key="persona"><thead><tr><th data-field="persona">Persona</th><th data-field="date">Day</th><th data-field="query1">First search</th><th class="sce-num" data-field="e_Q8v2part2" title="One-year inflation forecast (single number) in version E">Inflation (E)</th><th class="sce-num" title="Version E minus version A, same person, same day">E − A</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="sce-card sce-pn-detail" id="pn-detail">
+<div class="sce-nav"><button type="button" class="sce-btn" id="pn-prev">← Previous</button><button type="button" class="sce-btn" id="pn-next">Next →</button></div>
+<h3 id="pn-title">Pick a persona</h3>
+<div class="sce-profile" id="pn-profile"></div>
+<div id="pn-reads" data-source="persona_reads persona_pages"></div>
+<h3>Answers, same person, same day</h3>
+<div class="sce-tablebox sce-free"><table class="sce-table" id="pn-ans"><thead><tr><th>Question</th><th class="sce-num">E · own search</th><th class="sce-num">A · no web</th><th class="sce-num">B · common news</th><th class="sce-num">E − A</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+<div class="sce-card" id="pn-shift-card">
+<h3>Did reading their own news change the answers?</h3>
+<p class="sce-note">For the personas shown above (same filters): the distribution of each persona's answer in E minus its answer in A, for the one-year inflation forecast. Zero means no change.</p>
+<div class="sce-chart sce-short" id="pn-shift" data-source="persona_news"></div>
+</div>
+</template>
+
+<!-- ============ News ============ -->
+<template id="tpl-news">
+<p class="sce-lede">Versions B and D start each interview with the same web search for today's U.S. economic news (10 results per interview). In version E each persona writes its own searches (see the Persona news page for each persona). These are the pages the personas read, counted over that day's interviews.</p>
+<div class="sce-controls">
+<label class="sce-field">Day<select id="nw-date" class="dash-select"></select></label>
+<label class="sce-field">Version<select id="nw-arm" class="dash-select"></select></label>
+</div>
+<div class="sce-split">
+<div class="sce-card">
+<h3 id="nw-title">Most-read pages</h3>
+<div class="sce-tablebox"><table class="sce-table" id="nw-table"><thead><tr><th>Page</th><th class="sce-num">Interviews</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="sce-card">
+<h3 id="nw-dom-title">Sources this month</h3>
+<p class="sce-note">Search results per news site, all days of the chosen month, for the chosen version.</p>
+<div class="sce-chart sce-tall" id="nw-dom" data-source="news_domains"></div>
+</div>
+</div>
+<div class="sce-card" id="nw-queries-card">
+<h3>What the personas searched for (version E)</h3>
+<p class="sce-note" id="nw-q-note">The searches the personas wrote that day, before reading the news.</p>
+<div class="sce-tablebox"><table class="sce-table" id="nw-q-table" data-source="queries"><thead><tr><th>Search</th><th class="sce-num">Interviews</th></tr></thead><tbody></tbody></table></div>
+</div>
+</template>
+
+<!-- ============ Panel ============ -->
+<template id="tpl-people">
+<p class="sce-lede">Who the personas are: the <span data-source="status" data-field="participants" data-row="0">—</span> people drawn from the real SCE panel, by the characteristics their personas are built from, and how many of each group were interviewed in <span id="pa-month">the chosen month</span>. Only totals are shown here; no individual respondent's record is published.</p>
+<div class="sce-grid" id="pa-grid" data-source="panel"></div>
+</template>
+
+<!-- ============ Runs & quality ============ -->
+<template id="tpl-ops">
+<div class="sce-grid-wide">
+<div class="sce-card">
+<h3 id="op-n-title">Interviews per day</h3>
+<div class="sce-legend" id="op-legend"></div>
+<div class="sce-chart" id="op-n" data-source="runs_daily arms"></div>
+</div>
+<div class="sce-card">
+<h3>API spend per day</h3>
+<p class="sce-note">OpenRouter cost in U.S. dollars, including web search. Versions with web search cost more because every later question resends the news.</p>
+<div class="sce-chart" id="op-cost" data-source="runs_daily arms"></div>
+</div>
+</div>
+<div class="sce-card">
+<h3 id="op-runs-title">Run log</h3>
+<div class="sce-tablebox"><table class="sce-table" id="op-runs"><thead></thead><tbody></tbody></table></div>
+</div>
+<div class="sce-card">
+<div class="sce-controls">
+<label class="sce-field">Version<select id="op-arm" class="dash-select"></select></label>
+</div>
+<h3 id="op-q-title">Answer quality by question</h3>
+<p class="sce-note">Re-asked: the first answer broke a rule of the real survey (for example probabilities that do not add up to 100) and the question was asked again, as the SCE does. Failed: no usable answer after the re-ask.</p>
+<div class="sce-tablebox"><table class="sce-table" id="op-q"><thead></thead><tbody></tbody></table></div>
+</div>
+</template>
+
+<!-- ============ Method ============ -->
+<template id="tpl-method">
+<div class="sce-split">
+<div class="sce-prose">
+<h3>What this is</h3>
+<p>A daily replication of the New York Fed's Survey of Consumer Expectations (SCE), answered by a language model playing real SCE respondents. The questionnaire follows the SCE's monthly core survey: wording, answer formats, skip rules, and the checks that send a question back when an answer is invalid.</p>
+<h3>Who answers</h3>
+<p>A random draw of <span data-source="status" data-field="participants" data-row="0">—</span> people who joined the real SCE panel between 2016 and 2025 (seed 2222). Each persona is written from the person's own answers in their first SCE interview: age, gender, education, work, home, household, income, state and commuting zone, risk attitudes and numeracy test answers. The Panel page shows the mix of people.</p>
+<h3>When</h3>
+<p>Every month each person is interviewed once, on a day drawn at random for that month, so the panel is spread evenly over the month (about 40 people a day). The first month, which began on <span data-source="status" data-field="start_date" data-row="0">—</span>, was spread over the days left in it. The month picker at the top switches every page to another AI survey month.</p>
+<h3>Versions</h3>
+<ul>
+<li><b>A</b>: no web search, no memory.</li>
+<li><b>B</b>: reads the top <span data-source="status" data-field="web_results" data-row="0">—</span> web search results for that day's economic news, no memory.</li>
+<li><b>C</b>: no web search; sees a summary of its own answers from earlier months.</li>
+<li><b>D</b>: both.</li>
+<li><b>A·H, B·H, E·H</b> (from December 9, 2026): versions A, B and E answered by Claude Haiku 5.5 (anthropic/claude-haiku-5.5) with the same questions, web search and reasoning settings. In December all 1,200 people are spread over Dec 9–31; from January Haiku follows the same daily plan as GPT.</li>
+<li><b>E</b> (from December 2026): own web search, no memory. Before the survey the persona writes 1 to 3 searches about what matters in its own life; the same search engine returns the same total of <span data-source="status" data-field="web_results" data-row="0">—</span> results, split across them. Compare with B: only the choice of searches differs.</li>
+</ul>
+<h3>Model</h3>
+<p><span data-source="status" data-field="model" data-row="0">—</span> through OpenRouter (the first answers every version; the second only A, B and E), reasoning effort <span data-source="status" data-field="reasoning" data-row="0">—</span>, up to <span data-source="status" data-field="concurrency" data-row="0">—</span> interviews at once. Each interview is one conversation: the persona is the system message and each question is a new turn.</p>
+<h3>Comparing with the real SCE</h3>
+<ul>
+<li><b>The whole real SCE</b> (“AI vs real SCE”, black diamonds and lines): the New York Fed's published monthly series, from its chart-data workbook, for all respondents and weighted to the population. A new workbook is added each month it is published; until the month of an AI survey is out, the latest published month stands in, and the page says so.</li>
+<li><b>The same 1,200 people</b> (“Same people”, grey ticks): their own answers in the real SCE between 2016 and 2025, unweighted.</li>
+<li>The New York Fed's headline inflation, home-price and earnings expectations are medians of each respondent's fitted density; the personas' are the mean of their ten ranges' midpoints (±14, ±10, ±6, ±3, ±1). Point forecasts (the “point prediction” series) are compared directly.</li>
+<li>“3 years ahead” and “5 years ahead” are the 12-month periods starting 2 and 4 years from now, as in the SCE.</li>
+<li>Persona figures are unweighted. Differences of a few tenths of a point are within the noise of about 1,200 answers a month.</li>
+</ul>
+<h3>How the statistics are computed</h3>
+<ul>
+<li>Point forecasts (inflation, income, spending, home prices) use the median, as the SCE does; probability questions use the mean.</li>
+<li>Deflation and decrease answers are negative numbers.</li>
+<li>Persona news (version E) shows each persona under a code made from its respondent number, which cannot be turned back into it, with broad groups only.</li>
+</ul>
+<h3>Data</h3>
+<p>Everything (every answer, every prompt and model reply, the news read, costs) is saved in the project's GitHub repository after each daily run. This page is rebuilt from it every day.</p>
+</div>
+<div class="sce-card">
+<h3>Current settings</h3>
+<dl class="sce-kv">
+<dt>Month in progress</dt><dd data-source="status" data-field="wave" data-row="0">—</dd>
+<dt>Panel</dt><dd data-source="status" data-field="participants" data-row="0">—</dd>
+<dt>Versions</dt><dd data-source="status" data-field="arms" data-row="0">—</dd>
+<dt>Model</dt><dd data-source="status" data-field="model" data-row="0">—</dd>
+<dt>Memory</dt><dd data-source="status" data-field="memory_mode" data-row="0">—</dd>
+<dt>Web results</dt><dd data-source="status" data-field="web_results" data-row="0">—</dd>
+<dt>Interviews to date</dt><dd data-source="status" data-field="interviews_total" data-row="0">—</dd>
+<dt>People to date</dt><dd data-source="status" data-field="people_total" data-row="0">—</dd>
+<dt>Real SCE through</dt><dd id="me-hlast" data-source="sce_human">—</dd>
+</dl>
+</div>
+</div>
+</template>
+
+<script src="core.js"></script>
+<script src="charts.js"></script>
+<script src="pages.js"></script>
+<script src="pages2.js"></script>
