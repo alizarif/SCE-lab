@@ -6,6 +6,7 @@
 site/page.html is the same page the claude.ai dashboard uses; site/dash.js stands in for that dashboard's runtime.
 Only the aggregate files from dashboard/data/ are copied; nothing person-level is published.
 """
+import json
 import shutil
 from pathlib import Path
 
@@ -58,6 +59,11 @@ def main():
         shutil.copy(SRC / s, OUT / s)
     for f in FILES:
         shutil.copy(DATA / f"{f}.json", OUT / "data" / f"{f}.json")
+    # panel.json now has one block per month; this site's page shows the month in progress only
+    panel = json.loads((DATA / "panel.json").read_text())
+    if panel and "wave" in panel[0]:
+        cur = json.loads((DATA / "status.json").read_text())[0]["wave"]
+        (OUT / "data" / "panel.json").write_text(json.dumps([r for r in panel if r["wave"] == cur], separators=(",", ":")))
     (OUT / ".nojekyll").write_text("")
     print(f"site → {OUT.relative_to(ROOT)} ({len(FILES)} data files)")
 
