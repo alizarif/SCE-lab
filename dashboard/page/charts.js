@@ -30,7 +30,7 @@
         const kids = [S.el('div', { class: 'sce-tip-h' }, head)];
         for (const l of lines) {
           const r = S.el('div', { class: 'sce-tip-r' });
-          if (l.color) { const sw = S.el('i', { class: 'sce-sw' + (/Haiku/.test(l.name || '') ? ' sce-sw-hollow' : '') }); sw.style.background = l.color; sw.style.borderColor = l.color; r.append(sw); }
+          if (l.color) { const sw = S.el('i', { class: 'sce-sw' + (/haiku/i.test(l.name || '') ? ' sce-sw-hollow' : '') }); sw.style.background = l.color; sw.style.borderColor = l.color; r.append(sw); }
           r.append(document.createTextNode(l.name));
           if (l.value != null) r.append(S.el('b', null, l.value));
           kids.push(r);
@@ -61,7 +61,7 @@
   C.line = (box, o) => {
     const W = Math.max(280, box.clientWidth || 600), H = o.height || 300;
     const pts = o.series.flatMap((s) => s.points);
-    for (const s of o.series) if (/Haiku/.test(s.name || '')) s.dashed = true;      // second model: dashed
+    for (const s of o.series) if (/haiku/i.test(s.name || '')) s.dashed = true;      // second model: dashed
     if (!pts.length) { S.empty(box, o.emptyText || 'No answers yet.'); return; }
     const ys = o.series.flatMap((s) => s.points.flatMap((p) => [p.y, o.band || s.whisker ? p.lo : null, o.band || s.whisker ? p.hi : null])).filter((v) => v != null && !isNaN(v));
     (o.refs || []).forEach((r) => ys.push(r.y));
@@ -157,7 +157,7 @@
     const W = Math.max(280, box.clientWidth || 600);
     const rowH = o.rowH || 46, top = 8, bottom = 26;
     const rows = o.rows;
-    for (const r of rows) for (const v of r.values || []) if (/Haiku/.test(v.name || '')) v.open = true;   // second model: hollow
+    for (const r of rows) for (const v of r.values || []) if (/haiku/i.test(v.name || '')) v.open = true;   // second model: hollow
     if (!rows.length) { S.empty(box, o.emptyText || 'No answers yet.'); return; }
     const H = top + rows.length * rowH + bottom;
     const vals = rows.flatMap((r) => r.values.map((v) => v.v).concat(r.ref != null ? [r.ref] : [], (r.marks || []).map((m) => m.v))).filter((v) => v != null && !isNaN(v));
@@ -245,7 +245,7 @@
         const bw = Math.min(32, x1.bandwidth());
         const bx = x1(s.key) + (x1.bandwidth() - bw) / 2;
         g.append('rect').attr('x', bx).attr('width', bw).attr('y', y(v)).attr('height', Math.max(0, y(0) - y(v))).attr('rx', Math.min(4, bw / 2)).style('fill', s.color)
-          .attr('fill-opacity', /Haiku/.test(s.name || '') ? 0.35 : null).style('stroke', /Haiku/.test(s.name || '') ? s.color : null).attr('stroke-width', /Haiku/.test(s.name || '') ? 1.5 : null);
+          .attr('fill-opacity', /haiku/i.test(s.name || '') ? 0.35 : null).style('stroke', /haiku/i.test(s.name || '') ? s.color : null).attr('stroke-width', /haiku/i.test(s.name || '') ? 1.5 : null);
       });
       g.append('rect').attr('x', 0).attr('y', 0).attr('width', catW).attr('height', H - 40).style('fill', 'transparent')
         .on('mousemove', (ev) => {
@@ -282,7 +282,7 @@
         const v = s.values[i] || 0;
         if (!v) return;
         svg.append('rect').attr('x', bx).attr('width', bw).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).style('fill', s.color)
-          .attr('fill-opacity', /Haiku/.test(s.name || '') ? 0.4 : null);
+          .attr('fill-opacity', /haiku/i.test(s.name || '') ? 0.4 : null);
         acc += v;
       });
       svg.append('rect').attr('x', x(d)).attr('width', x.bandwidth()).attr('y', 0).attr('height', H - 28).style('fill', 'transparent')
