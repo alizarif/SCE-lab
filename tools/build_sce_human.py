@@ -184,7 +184,7 @@ def parse(path):
                            "column": col, "item": m.get("item"), "stat": m.get("stat") or stat_of(f"{blk} {col}"),
                            "code": m.get("code"), "bucket": m.get("bucket") or (col if len(heads) >= 3 else None),
                            "dimension": dim or ("All" if not is_demo else None), "group": grp or ("All" if not is_demo else label_group),
-                           "horizon": horizon(f"{blk} {col}"), "unit": "%"})
+                           "horizon": horizon(f"{blk} {col}"), "unit": "%", "col": j + 1})
             for r in rows[first:]:
                 d = r[0]
                 if not isinstance(d, (int, float)):
