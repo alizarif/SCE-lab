@@ -1,6 +1,6 @@
 # SCE monthly survey · report
 
-Updated 2026-12-10 05:09 · model `anthropic/claude-haiku-5.5, openai/gpt-6-luna` · arms: `A_noweb_nomemory` (web off, memory off), `B_web_nomemory` (web on, memory off), `C_noweb_memory` (web off, memory on), `D_web_memory` (web on, memory on), `E_customweb_nomemory` (web own searches, memory off, from 2026-12), `A_noweb_nomemory_haiku` (web off, memory off, from 2026-12), `B_web_nomemory_haiku` (web on, memory off, from 2026-12), `E_customweb_nomemory_haiku` (web own searches, memory off, from 2026-12)
+Updated 2026-12-10 13:07 · model `anthropic/claude-haiku-5.5, openai/gpt-6-luna` · arms: `A_noweb_nomemory` (web off, memory off), `B_web_nomemory` (web on, memory off), `C_noweb_memory` (web off, memory on), `D_web_memory` (web on, memory on), `E_customweb_nomemory` (web own searches, memory off, from 2026-12), `A_noweb_nomemory_haiku` (web off, memory off, from 2026-12), `B_web_nomemory_haiku` (web on, memory off, from 2026-12), `E_customweb_nomemory_haiku` (web own searches, memory off, from 2026-12)
 
 ## Progress
 
