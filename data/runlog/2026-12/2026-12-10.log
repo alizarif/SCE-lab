@@ -1,0 +1,26 @@
+2026-12-10 05:00:21 INFO === SCE monthly survey · run date 2026-12-10 · model anthropic/claude-haiku-5.5, openai/gpt-6-luna ===
+2026-12-10 05:00:22 INFO wave 2026-12 · 1200 participants · 39 scheduled today · 8 arms · 351 interviews to do (0 left over from earlier days)
+2026-12-10 05:00:24 INFO memory loaded for 2400 person-arm pairs (summary mode)
+2026-12-10 05:00:24 INFO arm A_noweb_nomemory             model openai/gpt-6-luna
+2026-12-10 05:00:24 INFO arm B_web_nomemory               model openai/gpt-6-luna
+2026-12-10 05:00:24 INFO arm C_noweb_memory               model openai/gpt-6-luna
+2026-12-10 05:00:24 INFO arm D_web_memory                 model openai/gpt-6-luna
+2026-12-10 05:00:24 INFO arm E_customweb_nomemory         model openai/gpt-6-luna
+2026-12-10 05:00:24 INFO arm A_noweb_nomemory_haiku       model anthropic/claude-haiku-5.5
+2026-12-10 05:00:24 INFO arm B_web_nomemory_haiku         model anthropic/claude-haiku-5.5
+2026-12-10 05:00:24 INFO arm E_customweb_nomemory_haiku   model anthropic/claude-haiku-5.5
+2026-12-10 05:01:12 INFO … 25 / 351 interviews done · $0.87 so far
+2026-12-10 05:01:56 INFO … 50 / 351 interviews done · $1.53 so far
+2026-12-10 05:02:31 INFO … 75 / 351 interviews done · $2.06 so far
+2026-12-10 05:03:08 INFO … 100 / 351 interviews done · $2.60 so far
+2026-12-10 05:03:36 INFO … 125 / 351 interviews done · $3.22 so far
+2026-12-10 05:04:18 INFO … 150 / 351 interviews done · $3.69 so far
+2026-12-10 05:04:50 INFO … 175 / 351 interviews done · $4.19 so far
+2026-12-10 05:05:23 INFO … 200 / 351 interviews done · $5.09 so far
+2026-12-10 05:05:58 INFO … 225 / 351 interviews done · $5.72 so far
+2026-12-10 05:06:35 INFO … 250 / 351 interviews done · $6.31 so far
+2026-12-10 05:07:09 INFO … 275 / 351 interviews done · $6.86 so far
+2026-12-10 05:07:49 INFO … 300 / 351 interviews done · $7.53 so far
+2026-12-10 05:08:20 INFO … 325 / 351 interviews done · $8.07 so far
+2026-12-10 05:08:57 INFO … 350 / 351 interviews done · $8.85 so far
+2026-12-10 05:09:02 INFO finished: 351 interviews done, 0 failed, 0 postponed to the next run · 0 question errors · cost $8.8735 · 8.6 min
