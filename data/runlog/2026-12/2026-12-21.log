@@ -23,3 +23,5 @@
 2026-12-21 13:13:33 INFO … 300 / 346 interviews done · $7.68 so far
 2026-12-21 13:14:01 INFO … 325 / 346 interviews done · $8.30 so far
 2026-12-21 13:14:29 INFO finished: 346 interviews done, 0 failed, 0 postponed to the next run · 0 question errors · cost $8.9522 · 7.7 min
+2026-12-21 21:00:45 INFO === SCE monthly survey · run date 2026-12-21 · model anthropic/claude-haiku-5.5, openai/gpt-6-luna ===
+2026-12-21 21:00:45 INFO wave 2026-12 · 1200 participants · 38 scheduled today · 8 arms · 0 interviews to do (0 left over from earlier days)
