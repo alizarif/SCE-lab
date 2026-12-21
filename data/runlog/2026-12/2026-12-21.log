@@ -1,0 +1,25 @@
+2026-12-21 13:06:42 INFO === SCE monthly survey · run date 2026-12-21 · model anthropic/claude-haiku-5.5, openai/gpt-6-luna ===
+2026-12-21 13:06:42 INFO wave 2026-12 · 1200 participants · 38 scheduled today · 8 arms · 346 interviews to do (0 left over from earlier days)
+2026-12-21 13:06:45 INFO memory loaded for 2400 person-arm pairs (summary mode)
+2026-12-21 13:06:45 INFO arm A_noweb_nomemory             model openai/gpt-6-luna
+2026-12-21 13:06:45 INFO arm B_web_nomemory               model openai/gpt-6-luna
+2026-12-21 13:06:45 INFO arm C_noweb_memory               model openai/gpt-6-luna
+2026-12-21 13:06:45 INFO arm D_web_memory                 model openai/gpt-6-luna
+2026-12-21 13:06:45 INFO arm E_customweb_nomemory         model openai/gpt-6-luna
+2026-12-21 13:06:45 INFO arm A_noweb_nomemory_haiku       model anthropic/claude-haiku-5.5
+2026-12-21 13:06:45 INFO arm B_web_nomemory_haiku         model anthropic/claude-haiku-5.5
+2026-12-21 13:06:45 INFO arm E_customweb_nomemory_haiku   model anthropic/claude-haiku-5.5
+2026-12-21 13:07:30 INFO … 25 / 346 interviews done · $0.70 so far
+2026-12-21 13:08:01 INFO … 50 / 346 interviews done · $1.54 so far
+2026-12-21 13:08:35 INFO … 75 / 346 interviews done · $2.38 so far
+2026-12-21 13:09:05 INFO … 100 / 346 interviews done · $2.88 so far
+2026-12-21 13:09:39 INFO … 125 / 346 interviews done · $3.60 so far
+2026-12-21 13:10:17 INFO … 150 / 346 interviews done · $4.20 so far
+2026-12-21 13:10:57 INFO … 175 / 346 interviews done · $4.67 so far
+2026-12-21 13:11:31 INFO … 200 / 346 interviews done · $5.36 so far
+2026-12-21 13:12:05 INFO … 225 / 346 interviews done · $5.90 so far
+2026-12-21 13:12:36 INFO … 250 / 346 interviews done · $6.42 so far
+2026-12-21 13:13:06 INFO … 275 / 346 interviews done · $7.04 so far
+2026-12-21 13:13:33 INFO … 300 / 346 interviews done · $7.68 so far
+2026-12-21 13:14:01 INFO … 325 / 346 interviews done · $8.30 so far
+2026-12-21 13:14:29 INFO finished: 346 interviews done, 0 failed, 0 postponed to the next run · 0 question errors · cost $8.9522 · 7.7 min
