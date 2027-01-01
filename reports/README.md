@@ -1,6 +1,6 @@
 # SCE monthly survey · report
 
-Updated 2026-12-31 13:16 · model `anthropic/claude-haiku-5.5, openai/gpt-6-luna` · arms: `A_noweb_nomemory` (web off, memory off), `B_web_nomemory` (web on, memory off), `C_noweb_memory` (web off, memory on), `D_web_memory` (web on, memory on), `E_customweb_nomemory` (web own searches, memory off, from 2026-12), `A_noweb_nomemory_haiku` (web off, memory off, from 2026-12), `B_web_nomemory_haiku` (web on, memory off, from 2026-12), `E_customweb_nomemory_haiku` (web own searches, memory off, from 2026-12)
+Updated 2027-01-01 13:14 · model `anthropic/claude-haiku-5.5, openai/gpt-6-luna` · arms: `A_noweb_nomemory` (web off, memory off), `B_web_nomemory` (web on, memory off), `C_noweb_memory` (web off, memory on), `D_web_memory` (web on, memory on), `E_customweb_nomemory` (web own searches, memory off, from 2026-12), `A_noweb_nomemory_haiku` (web off, memory off, from 2026-12), `B_web_nomemory_haiku` (web on, memory off, from 2026-12), `E_customweb_nomemory_haiku` (web own searches, memory off, from 2026-12)
 
 ## Progress
 
@@ -22,101 +22,109 @@ Updated 2026-12-31 13:16 · model `anthropic/claude-haiku-5.5, openai/gpt-6-luna
 | 2026-12 | D_web_memory | 1200 | 1200 | 31 | 0 | 0 | 14.63 |
 | 2026-12 | E_customweb_nomemory | 1200 | 1200 | 31 | 0 | 0 | 32.7 |
 | 2026-12 | E_customweb_nomemory_haiku | 1200 | 1200 | 23 | 0 | 5 | 77.97 |
+| 2027-01 | A_noweb_nomemory | 39 | 39 | 1 | 0 | 0 | 0.1 |
+| 2027-01 | A_noweb_nomemory_haiku | 39 | 39 | 1 | 0 | 1 | 0.79 |
+| 2027-01 | B_web_nomemory | 39 | 39 | 1 | 0 | 0 | 0.44 |
+| 2027-01 | B_web_nomemory_haiku | 39 | 39 | 1 | 0 | 0 | 1.62 |
+| 2027-01 | C_noweb_memory | 39 | 39 | 1 | 0 | 0 | 0.15 |
+| 2027-01 | D_web_memory | 39 | 39 | 1 | 0 | 0 | 0.49 |
+| 2027-01 | E_customweb_nomemory | 39 | 39 | 1 | 0 | 0 | 1.05 |
+| 2027-01 | E_customweb_nomemory_haiku | 39 | 39 | 1 | 0 | 0 | 2.5 |
 
-Total cost so far: **$286.71**
+Total cost so far: **$293.85**
 
-## 2026-12: headline items
+## 2027-01: headline items
 
 | item | label | arm | n | median | mean | sd | min | max |
 |---|---|---|---|---|---|---|---|---|
-| Q8v2part2 | Expected inflation rate (next 12 months) | A_noweb_nomemory | 1200 | 3 | 3.08 | 0.19 | 3 | 4 |
-| Q8v2part2 | Expected inflation rate (next 12 months) | A_noweb_nomemory_haiku | 1200 | 4 | 3.55 | 0.49 | 3 | 4 |
-| Q8v2part2 | Expected inflation rate (next 12 months) | B_web_nomemory | 1200 | 4 | 3.9 | 0.38 | 3.5 | 5.5 |
-| Q8v2part2 | Expected inflation rate (next 12 months) | B_web_nomemory_haiku | 1200 | 3.5 | 3.71 | 0.25 | 3 | 4 |
-| Q8v2part2 | Expected inflation rate (next 12 months) | C_noweb_memory | 1200 | 3 | 3.18 | 0.25 | 3 | 4 |
-| Q8v2part2 | Expected inflation rate (next 12 months) | D_web_memory | 1200 | 4.5 | 4.4 | 0.43 | 3.5 | 6 |
-| Q8v2part2 | Expected inflation rate (next 12 months) | E_customweb_nomemory | 1200 | 3.5 | 3.47 | 0.3 | 2.5 | 5 |
-| Q8v2part2 | Expected inflation rate (next 12 months) | E_customweb_nomemory_haiku | 1200 | 3.5 | 3.54 | 0.45 | 3 | 4 |
-| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | A_noweb_nomemory | 1200 | 3 | 3.04 | 0.35 | 2.05 | 5.52 |
-| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | A_noweb_nomemory_haiku | 1200 | 1.65 | 1.57 | 0.54 | -0.93 | 3.12 |
-| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | B_web_nomemory | 1200 | 3.87 | 3.93 | 0.56 | 2.7 | 5.71 |
-| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | B_web_nomemory_haiku | 1200 | 1.69 | 1.76 | 0.65 | -0.28 | 3.93 |
-| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | C_noweb_memory | 1200 | 2.95 | 2.98 | 0.34 | 1.08 | 4.79 |
-| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | D_web_memory | 1200 | 4.49 | 4.48 | 0.53 | 2.94 | 6.17 |
-| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | E_customweb_nomemory | 1200 | 3.24 | 3.32 | 0.45 | 1.43 | 5.46 |
-| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | E_customweb_nomemory_haiku | 1200 | 1.68 | 1.62 | 0.66 | -1.99 | 3.71 |
-| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | A_noweb_nomemory | 1200 | 3 | 2.87 | 0.27 | 2.5 | 3.5 |
-| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | A_noweb_nomemory_haiku | 1200 | 3 | 3.04 | 0.2 | 3 | 4 |
-| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | B_web_nomemory | 1200 | 3 | 3.1 | 0.28 | 2.5 | 4 |
-| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | B_web_nomemory_haiku | 1200 | 3 | 3 | 0.06 | 2.5 | 4 |
-| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | C_noweb_memory | 1200 | 3 | 2.87 | 0.32 | 2.5 | 3.5 |
-| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | D_web_memory | 1200 | 3.1 | 3.24 | 0.3 | 2.5 | 4.5 |
-| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | E_customweb_nomemory | 1200 | 3 | 3.14 | 0.28 | 2.5 | 3.5 |
-| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | E_customweb_nomemory_haiku | 1200 | 3 | 3 | 0.08 | 2.5 | 4 |
-| Q4new | Chance U.S. unemployment is higher (12 months) | A_noweb_nomemory | 1200 | 55 | 52.19 | 3.94 | 40 | 60 |
-| Q4new | Chance U.S. unemployment is higher (12 months) | A_noweb_nomemory_haiku | 1200 | 40 | 42.02 | 3.31 | 35 | 55 |
-| Q4new | Chance U.S. unemployment is higher (12 months) | B_web_nomemory | 1200 | 60 | 57.51 | 4.57 | 35 | 70 |
-| Q4new | Chance U.S. unemployment is higher (12 months) | B_web_nomemory_haiku | 1200 | 45 | 45.44 | 6.94 | 35 | 65 |
-| Q4new | Chance U.S. unemployment is higher (12 months) | C_noweb_memory | 1200 | 55 | 53.53 | 4.01 | 40 | 60 |
-| Q4new | Chance U.S. unemployment is higher (12 months) | D_web_memory | 1200 | 60 | 60.73 | 4.5 | 45 | 75 |
-| Q4new | Chance U.S. unemployment is higher (12 months) | E_customweb_nomemory | 1200 | 55 | 54.35 | 4.44 | 35 | 65 |
-| Q4new | Chance U.S. unemployment is higher (12 months) | E_customweb_nomemory_haiku | 1200 | 45 | 44.08 | 5.12 | 35 | 65 |
-| Q5new | Chance savings interest rates are higher (12 months) | A_noweb_nomemory | 1200 | 50 | 49.78 | 3.33 | 35 | 60 |
-| Q5new | Chance savings interest rates are higher (12 months) | A_noweb_nomemory_haiku | 1200 | 40 | 38.41 | 3.73 | 35 | 50 |
-| Q5new | Chance savings interest rates are higher (12 months) | B_web_nomemory | 1200 | 65 | 65.3 | 6.61 | 35 | 80 |
-| Q5new | Chance savings interest rates are higher (12 months) | B_web_nomemory_haiku | 1200 | 65 | 66.87 | 7.84 | 35 | 85 |
-| Q5new | Chance savings interest rates are higher (12 months) | C_noweb_memory | 1200 | 50 | 50.56 | 3.3 | 35 | 60 |
-| Q5new | Chance savings interest rates are higher (12 months) | D_web_memory | 1200 | 70 | 69.08 | 6.83 | 35 | 90 |
-| Q5new | Chance savings interest rates are higher (12 months) | E_customweb_nomemory | 1200 | 50 | 49.22 | 6.36 | 25 | 75 |
-| Q5new | Chance savings interest rates are higher (12 months) | E_customweb_nomemory_haiku | 1200 | 40 | 42.25 | 10.69 | 35 | 80 |
-| Q6new | Chance U.S. stock prices are higher (12 months) | A_noweb_nomemory | 1200 | 60 | 58.22 | 4.59 | 40 | 70 |
-| Q6new | Chance U.S. stock prices are higher (12 months) | A_noweb_nomemory_haiku | 1200 | 55 | 56.15 | 2.67 | 45 | 60 |
-| Q6new | Chance U.S. stock prices are higher (12 months) | B_web_nomemory | 1200 | 55 | 55.05 | 5.28 | 40 | 70 |
-| Q6new | Chance U.S. stock prices are higher (12 months) | B_web_nomemory_haiku | 1200 | 55 | 53.67 | 4.59 | 40 | 60 |
-| Q6new | Chance U.S. stock prices are higher (12 months) | C_noweb_memory | 1200 | 60 | 57.84 | 4.54 | 40 | 70 |
-| Q6new | Chance U.S. stock prices are higher (12 months) | D_web_memory | 1200 | 50 | 50.9 | 5.22 | 35 | 65 |
-| Q6new | Chance U.S. stock prices are higher (12 months) | E_customweb_nomemory | 1200 | 60 | 57.14 | 4.92 | 40 | 70 |
-| Q6new | Chance U.S. stock prices are higher (12 months) | E_customweb_nomemory_haiku | 1200 | 55 | 56.56 | 2.93 | 45 | 60 |
-| Q13new | Chance of losing main job (12 months) | A_noweb_nomemory | 724 | 10 | 11.71 | 4.92 | 5 | 60 |
-| Q13new | Chance of losing main job (12 months) | A_noweb_nomemory_haiku | 728 | 5 | 6.43 | 3.51 | 3 | 40 |
-| Q13new | Chance of losing main job (12 months) | B_web_nomemory | 725 | 15 | 15.26 | 5.67 | 5 | 60 |
-| Q13new | Chance of losing main job (12 months) | B_web_nomemory_haiku | 726 | 8 | 8 | 3.62 | 3 | 40 |
-| Q13new | Chance of losing main job (12 months) | C_noweb_memory | 727 | 10 | 11.93 | 4.92 | 5 | 60 |
-| Q13new | Chance of losing main job (12 months) | D_web_memory | 730 | 15 | 16.78 | 6.33 | 5 | 60 |
-| Q13new | Chance of losing main job (12 months) | E_customweb_nomemory | 727 | 10 | 13.09 | 4.87 | 5 | 60 |
-| Q13new | Chance of losing main job (12 months) | E_customweb_nomemory_haiku | 731 | 5 | 7.42 | 4.12 | 3 | 60 |
-| Q25v2part2 | Expected household income change (%) | A_noweb_nomemory | 1200 | 3 | 2.88 | 3.24 | -15 | 50 |
-| Q25v2part2 | Expected household income change (%) | A_noweb_nomemory_haiku | 1200 | 3 | 2.95 | 1.48 | -15 | 10 |
-| Q25v2part2 | Expected household income change (%) | B_web_nomemory | 1200 | 3 | 2.65 | 3.4 | -10 | 50 |
-| Q25v2part2 | Expected household income change (%) | B_web_nomemory_haiku | 1200 | 3 | 2.88 | 1.56 | -15 | 15 |
-| Q25v2part2 | Expected household income change (%) | C_noweb_memory | 1200 | 3 | 2.86 | 3.62 | -10 | 50 |
-| Q25v2part2 | Expected household income change (%) | D_web_memory | 1200 | 3 | 2.73 | 4.67 | -10 | 100 |
-| Q25v2part2 | Expected household income change (%) | E_customweb_nomemory | 1200 | 3 | 3.28 | 3.76 | -20 | 50 |
-| Q25v2part2 | Expected household income change (%) | E_customweb_nomemory_haiku | 1200 | 3 | 3 | 1.66 | -15 | 15 |
-| Q26v2part2 | Expected household spending change (%) | A_noweb_nomemory | 1200 | 3 | 3.42 | 0.77 | -5 | 10 |
-| Q26v2part2 | Expected household spending change (%) | A_noweb_nomemory_haiku | 1200 | 4 | 4.06 | 0.62 | -10 | 6 |
-| Q26v2part2 | Expected household spending change (%) | B_web_nomemory | 1200 | 4 | 4.16 | 0.55 | 3 | 8 |
-| Q26v2part2 | Expected household spending change (%) | B_web_nomemory_haiku | 1200 | 4 | 4.17 | 0.49 | 3 | 10 |
-| Q26v2part2 | Expected household spending change (%) | C_noweb_memory | 1200 | 3.5 | 3.54 | 0.86 | -5 | 10 |
-| Q26v2part2 | Expected household spending change (%) | D_web_memory | 1200 | 5 | 4.61 | 0.68 | -3 | 10 |
-| Q26v2part2 | Expected household spending change (%) | E_customweb_nomemory | 1200 | 4 | 4.02 | 0.71 | -10 | 10 |
-| Q26v2part2 | Expected household spending change (%) | E_customweb_nomemory_haiku | 1200 | 4 | 4.05 | 0.9 | -10 | 10 |
-| Q30new | Chance of missing a minimum debt payment (3 months) | A_noweb_nomemory | 1200 | 5 | 7.24 | 6.01 | 0 | 50 |
-| Q30new | Chance of missing a minimum debt payment (3 months) | A_noweb_nomemory_haiku | 1200 | 5 | 5.42 | 3.9 | 1 | 35 |
-| Q30new | Chance of missing a minimum debt payment (3 months) | B_web_nomemory | 1200 | 5 | 8.48 | 6.63 | 0 | 50 |
-| Q30new | Chance of missing a minimum debt payment (3 months) | B_web_nomemory_haiku | 1200 | 5 | 6.12 | 4.29 | 2 | 35 |
-| Q30new | Chance of missing a minimum debt payment (3 months) | C_noweb_memory | 1200 | 5 | 7.12 | 6.05 | 0 | 60 |
-| Q30new | Chance of missing a minimum debt payment (3 months) | D_web_memory | 1200 | 5 | 8.73 | 7.07 | 0 | 60 |
-| Q30new | Chance of missing a minimum debt payment (3 months) | E_customweb_nomemory | 1200 | 5 | 7.51 | 5.84 | 0 | 50 |
-| Q30new | Chance of missing a minimum debt payment (3 months) | E_customweb_nomemory_haiku | 1200 | 5 | 5.62 | 4.6 | 1 | 35 |
-| Q31v2part2 | Expected national home price change (%) | A_noweb_nomemory | 1200 | 3 | 2.71 | 0.47 | -2 | 3.5 |
-| Q31v2part2 | Expected national home price change (%) | A_noweb_nomemory_haiku | 1200 | 4 | 3.93 | 0.26 | 3 | 4 |
-| Q31v2part2 | Expected national home price change (%) | B_web_nomemory | 1200 | 2 | 1.24 | 1.72 | -3 | 3.5 |
-| Q31v2part2 | Expected national home price change (%) | B_web_nomemory_haiku | 1200 | -3 | -1.36 | 2.98 | -5 | 4 |
-| Q31v2part2 | Expected national home price change (%) | C_noweb_memory | 1200 | 3 | 2.69 | 0.51 | -2 | 3.5 |
-| Q31v2part2 | Expected national home price change (%) | D_web_memory | 1200 | 2 | 1.48 | 1.41 | -3 | 3.5 |
-| Q31v2part2 | Expected national home price change (%) | E_customweb_nomemory | 1200 | 3 | 2.68 | 0.65 | -2 | 3.5 |
-| Q31v2part2 | Expected national home price change (%) | E_customweb_nomemory_haiku | 1200 | 3 | 3.06 | 1.41 | -3 | 4 |
+| Q8v2part2 | Expected inflation rate (next 12 months) | A_noweb_nomemory | 39 | 3 | 3.05 | 0.19 | 3 | 4 |
+| Q8v2part2 | Expected inflation rate (next 12 months) | A_noweb_nomemory_haiku | 39 | 3 | 3.36 | 0.47 | 3 | 4 |
+| Q8v2part2 | Expected inflation rate (next 12 months) | B_web_nomemory | 39 | 4 | 4.06 | 0.23 | 3.5 | 4.5 |
+| Q8v2part2 | Expected inflation rate (next 12 months) | B_web_nomemory_haiku | 39 | 4 | 3.81 | 0.25 | 3.5 | 4 |
+| Q8v2part2 | Expected inflation rate (next 12 months) | C_noweb_memory | 39 | 3 | 3.19 | 0.3 | 3 | 4 |
+| Q8v2part2 | Expected inflation rate (next 12 months) | D_web_memory | 39 | 4.5 | 4.45 | 0.44 | 4 | 5.5 |
+| Q8v2part2 | Expected inflation rate (next 12 months) | E_customweb_nomemory | 39 | 3 | 3.26 | 0.28 | 3 | 4 |
+| Q8v2part2 | Expected inflation rate (next 12 months) | E_customweb_nomemory_haiku | 39 | 3 | 3.26 | 0.4 | 3 | 4 |
+| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | A_noweb_nomemory | 39 | 2.85 | 2.95 | 0.42 | 2.38 | 4.56 |
+| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | A_noweb_nomemory_haiku | 39 | 1.6 | 1.52 | 0.67 | -0.32 | 2.73 |
+| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | B_web_nomemory | 39 | 4.18 | 4.23 | 0.47 | 3.31 | 5.3 |
+| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | B_web_nomemory_haiku | 39 | 1.74 | 1.77 | 0.62 | 0.58 | 3.12 |
+| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | C_noweb_memory | 39 | 3 | 3.06 | 0.41 | 2.54 | 4.42 |
+| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | D_web_memory | 39 | 4.53 | 4.5 | 0.55 | 3.56 | 5.76 |
+| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | E_customweb_nomemory | 39 | 3.02 | 3.04 | 0.35 | 2.38 | 4.32 |
+| Q9_binmean | Inflation probabilities by range (next 12 months): mean using bin midpoints | E_customweb_nomemory_haiku | 39 | 1.65 | 1.43 | 0.76 | -0.49 | 2.53 |
+| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | A_noweb_nomemory | 39 | 3 | 2.92 | 0.22 | 2.5 | 3.5 |
+| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | A_noweb_nomemory_haiku | 39 | 3 | 3.05 | 0.22 | 3 | 4 |
+| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | B_web_nomemory | 39 | 3 | 3.15 | 0.23 | 3 | 3.5 |
+| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | B_web_nomemory_haiku | 39 | 3 | 3 | 0 | 3 | 3 |
+| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | C_noweb_memory | 39 | 3 | 2.86 | 0.32 | 2.5 | 3.5 |
+| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | D_web_memory | 39 | 3 | 3.21 | 0.28 | 2.5 | 3.5 |
+| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | E_customweb_nomemory | 39 | 3 | 3.05 | 0.23 | 2.5 | 3.5 |
+| Q9bv2part2 | Expected inflation rate (2–3 years ahead) | E_customweb_nomemory_haiku | 39 | 3 | 3 | 0 | 3 | 3 |
+| Q4new | Chance U.S. unemployment is higher (12 months) | A_noweb_nomemory | 39 | 50 | 51.15 | 4.05 | 45 | 60 |
+| Q4new | Chance U.S. unemployment is higher (12 months) | A_noweb_nomemory_haiku | 39 | 40 | 42.56 | 4.85 | 35 | 50 |
+| Q4new | Chance U.S. unemployment is higher (12 months) | B_web_nomemory | 39 | 60 | 58.85 | 2.68 | 55 | 65 |
+| Q4new | Chance U.S. unemployment is higher (12 months) | B_web_nomemory_haiku | 39 | 45 | 45.38 | 4.5 | 40 | 55 |
+| Q4new | Chance U.S. unemployment is higher (12 months) | C_noweb_memory | 39 | 55 | 55.13 | 3.89 | 50 | 60 |
+| Q4new | Chance U.S. unemployment is higher (12 months) | D_web_memory | 39 | 60 | 62.18 | 4.1 | 55 | 70 |
+| Q4new | Chance U.S. unemployment is higher (12 months) | E_customweb_nomemory | 39 | 55 | 53.46 | 3.83 | 45 | 60 |
+| Q4new | Chance U.S. unemployment is higher (12 months) | E_customweb_nomemory_haiku | 39 | 50 | 46.41 | 4.86 | 40 | 55 |
+| Q5new | Chance savings interest rates are higher (12 months) | A_noweb_nomemory | 39 | 50 | 50.77 | 2.44 | 45 | 60 |
+| Q5new | Chance savings interest rates are higher (12 months) | A_noweb_nomemory_haiku | 39 | 35 | 37.05 | 3.19 | 35 | 45 |
+| Q5new | Chance savings interest rates are higher (12 months) | B_web_nomemory | 39 | 65 | 65.38 | 3.7 | 60 | 75 |
+| Q5new | Chance savings interest rates are higher (12 months) | B_web_nomemory_haiku | 39 | 70 | 67.18 | 4.7 | 60 | 75 |
+| Q5new | Chance savings interest rates are higher (12 months) | C_noweb_memory | 39 | 50 | 50.51 | 2.76 | 45 | 60 |
+| Q5new | Chance savings interest rates are higher (12 months) | D_web_memory | 39 | 70 | 71.28 | 7.32 | 55 | 85 |
+| Q5new | Chance savings interest rates are higher (12 months) | E_customweb_nomemory | 39 | 50 | 48.08 | 3.74 | 40 | 55 |
+| Q5new | Chance savings interest rates are higher (12 months) | E_customweb_nomemory_haiku | 39 | 35 | 40.77 | 11.09 | 35 | 75 |
+| Q6new | Chance U.S. stock prices are higher (12 months) | A_noweb_nomemory | 39 | 55 | 56.67 | 4.64 | 45 | 65 |
+| Q6new | Chance U.S. stock prices are higher (12 months) | A_noweb_nomemory_haiku | 39 | 55 | 56.54 | 2.6 | 50 | 60 |
+| Q6new | Chance U.S. stock prices are higher (12 months) | B_web_nomemory | 39 | 55 | 53.21 | 4.51 | 40 | 60 |
+| Q6new | Chance U.S. stock prices are higher (12 months) | B_web_nomemory_haiku | 39 | 50 | 51.67 | 3.11 | 45 | 55 |
+| Q6new | Chance U.S. stock prices are higher (12 months) | C_noweb_memory | 39 | 55 | 56.15 | 4.79 | 45 | 65 |
+| Q6new | Chance U.S. stock prices are higher (12 months) | D_web_memory | 39 | 50 | 48.72 | 4.96 | 40 | 60 |
+| Q6new | Chance U.S. stock prices are higher (12 months) | E_customweb_nomemory | 39 | 55 | 55.9 | 5.36 | 40 | 65 |
+| Q6new | Chance U.S. stock prices are higher (12 months) | E_customweb_nomemory_haiku | 39 | 55 | 56.92 | 2.72 | 50 | 60 |
+| Q13new | Chance of losing main job (12 months) | A_noweb_nomemory | 22 | 10 | 12.5 | 4.01 | 10 | 20 |
+| Q13new | Chance of losing main job (12 months) | A_noweb_nomemory_haiku | 22 | 5 | 7.27 | 2.98 | 5 | 15 |
+| Q13new | Chance of losing main job (12 months) | B_web_nomemory | 22 | 15 | 14.55 | 4.61 | 10 | 25 |
+| Q13new | Chance of losing main job (12 months) | B_web_nomemory_haiku | 22 | 8 | 7.86 | 2.66 | 5 | 15 |
+| Q13new | Chance of losing main job (12 months) | C_noweb_memory | 22 | 10 | 11.59 | 3.58 | 5 | 20 |
+| Q13new | Chance of losing main job (12 months) | D_web_memory | 22 | 15 | 16.73 | 5.64 | 10 | 25 |
+| Q13new | Chance of losing main job (12 months) | E_customweb_nomemory | 22 | 10 | 12.27 | 3.35 | 10 | 20 |
+| Q13new | Chance of losing main job (12 months) | E_customweb_nomemory_haiku | 22 | 8 | 7.45 | 2.26 | 5 | 10 |
+| Q25v2part2 | Expected household income change (%) | A_noweb_nomemory | 39 | 3 | 1.69 | 2.49 | -5 | 5 |
+| Q25v2part2 | Expected household income change (%) | A_noweb_nomemory_haiku | 39 | 3 | 2.97 | 0.43 | 2 | 4 |
+| Q25v2part2 | Expected household income change (%) | B_web_nomemory | 39 | 3 | 2.13 | 1.7 | -5 | 3.5 |
+| Q25v2part2 | Expected household income change (%) | B_web_nomemory_haiku | 39 | 3 | 2.44 | 1.68 | -5 | 4 |
+| Q25v2part2 | Expected household income change (%) | C_noweb_memory | 39 | 3 | 2.28 | 1.91 | -5 | 5 |
+| Q25v2part2 | Expected household income change (%) | D_web_memory | 39 | 3 | 2.1 | 1.83 | -5 | 4 |
+| Q25v2part2 | Expected household income change (%) | E_customweb_nomemory | 39 | 3 | 2.78 | 1.43 | -5 | 5 |
+| Q25v2part2 | Expected household income change (%) | E_customweb_nomemory_haiku | 39 | 3 | 2.82 | 1.32 | -5 | 4 |
+| Q26v2part2 | Expected household spending change (%) | A_noweb_nomemory | 39 | 3 | 3.33 | 0.57 | 3 | 5 |
+| Q26v2part2 | Expected household spending change (%) | A_noweb_nomemory_haiku | 39 | 4 | 3.95 | 0.46 | 3 | 5 |
+| Q26v2part2 | Expected household spending change (%) | B_web_nomemory | 39 | 4 | 4.21 | 0.42 | 3.5 | 5 |
+| Q26v2part2 | Expected household spending change (%) | B_web_nomemory_haiku | 39 | 4 | 4.13 | 0.47 | 3 | 6 |
+| Q26v2part2 | Expected household spending change (%) | C_noweb_memory | 39 | 3 | 3.53 | 0.63 | 3 | 5 |
+| Q26v2part2 | Expected household spending change (%) | D_web_memory | 39 | 5 | 4.67 | 0.49 | 4 | 5.5 |
+| Q26v2part2 | Expected household spending change (%) | E_customweb_nomemory | 39 | 4 | 3.81 | 0.49 | 3 | 5 |
+| Q26v2part2 | Expected household spending change (%) | E_customweb_nomemory_haiku | 39 | 4 | 4 | 0.4 | 3 | 5 |
+| Q30new | Chance of missing a minimum debt payment (3 months) | A_noweb_nomemory | 39 | 5 | 7.72 | 7.16 | 0 | 35 |
+| Q30new | Chance of missing a minimum debt payment (3 months) | A_noweb_nomemory_haiku | 39 | 5 | 5.72 | 4.05 | 2 | 20 |
+| Q30new | Chance of missing a minimum debt payment (3 months) | B_web_nomemory | 39 | 5 | 9.26 | 8.1 | 0 | 40 |
+| Q30new | Chance of missing a minimum debt payment (3 months) | B_web_nomemory_haiku | 39 | 5 | 6.54 | 4.68 | 2 | 25 |
+| Q30new | Chance of missing a minimum debt payment (3 months) | C_noweb_memory | 39 | 5 | 7.85 | 5.87 | 0 | 25 |
+| Q30new | Chance of missing a minimum debt payment (3 months) | D_web_memory | 39 | 10 | 9.64 | 7.05 | 0 | 30 |
+| Q30new | Chance of missing a minimum debt payment (3 months) | E_customweb_nomemory | 39 | 5 | 7.87 | 5.92 | 0 | 25 |
+| Q30new | Chance of missing a minimum debt payment (3 months) | E_customweb_nomemory_haiku | 39 | 5 | 6.13 | 4.74 | 2 | 25 |
+| Q31v2part2 | Expected national home price change (%) | A_noweb_nomemory | 39 | 3 | 2.55 | 0.5 | 2 | 3 |
+| Q31v2part2 | Expected national home price change (%) | A_noweb_nomemory_haiku | 39 | 4 | 3.82 | 0.39 | 3 | 4 |
+| Q31v2part2 | Expected national home price change (%) | B_web_nomemory | 39 | 2 | 0.91 | 1.8 | -2 | 2.5 |
+| Q31v2part2 | Expected national home price change (%) | B_web_nomemory_haiku | 39 | -3 | -2.18 | 2.29 | -5 | 3 |
+| Q31v2part2 | Expected national home price change (%) | C_noweb_memory | 39 | 3 | 2.47 | 0.87 | -2 | 3 |
+| Q31v2part2 | Expected national home price change (%) | D_web_memory | 39 | 2 | 1.12 | 1.68 | -2 | 3 |
+| Q31v2part2 | Expected national home price change (%) | E_customweb_nomemory | 39 | 3 | 2.81 | 0.48 | 1.2 | 3.5 |
+| Q31v2part2 | Expected national home price change (%) | E_customweb_nomemory_haiku | 39 | 3 | 3.21 | 1.08 | -2 | 4 |
 
 All items, by day and by month: [stats_daily.csv](stats_daily.csv) · [stats_monthly.csv](stats_monthly.csv) · one row per interview: [wide/](wide/)
 
